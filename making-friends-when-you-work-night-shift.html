@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Making Friends When You Work Night Shift — OFFUNIT</title>
+  <meta name="description" content="Night shift makes friendships hard: your free time doesn't line up with anyone's. Practical ways to make friends on nights, plus how OFFUNIT's Friends mode helps." />
+  <link rel="canonical" href="https://offunit.app/making-friends-when-you-work-night-shift" />
+
+  <meta property="og:title" content="Making friends when you work night shift" />
+  <meta property="og:description" content="Free on iPhone and Android. Friends mode, with shift type on every profile." />
+  <meta property="og:image" content="https://offunit.app/offunitsocialpic.png" />
+  <meta property="og:url" content="https://offunit.app/making-friends-when-you-work-night-shift" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="OFFUNIT" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- The FAQ below, restated as data. Google can show these as expandable
+       answers under the result, and AI assistants quote them directly. Keep
+       the wording in sync with the visible FAQ section. -->
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I make friends when I work night shift?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with people on the same schedule: coworkers on nights, other shift workers, and anyone who's up when you are. Build a few small, repeatable routines, like a post-shift breakfast or a standing day-off walk, and use a friends-focused app or group so you're not relying on daytime events."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is it so hard to make friends on nights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most social plans happen in the evening and on weekends, which are your working hours or your sleep. Friendships also grow through repeated, low-effort contact, and nights cut that down. It's a scheduling problem, not a personality problem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an app for making friends who work night shift?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OFFUNIT has a Friends mode: the same idea as dating, with no romance. Profiles show shift type (days, nights or rotating), so night shifters can find each other. It's free on iPhone and Android, and it's new, so some cities are quieter than others."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to be a nurse to use OFFUNIT's Friends mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OFFUNIT started as an app for nurses, and nurses are still the core, but other healthcare workers and first responders can join too. You choose which job groups show up in your deck with \"Who you see\", which is free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is OFFUNIT free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Creating a profile, swiping, matching and messaging are free. OFFUNIT+ and Spark and Boost packs are optional paid extras, and you don't need them to use the app."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel — same ID as the homepage, so visitors from search land in
+       the same retargeting audiences as visitors from ads. -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1378046891047402');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1378046891047402&ev=PageView&noscript=1"
+  /></noscript>
+
+  <style>
+    :root {
+      --purple:      #5858C8;
+      --purple-soft: #EDEAFF;
+      --teal:        #0099A8;
+      --blush:       #CC4070;
+      --text:        #0F0A2E;
+      --text-muted:  #5A5480;
+      --text-dim:    #9490B8;
+      --border:      rgba(88, 88, 200, 0.14);
+      --bg:          #EDEAFF;
+      --bg-alt:      #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    .nav {
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .wordmark {
+      font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.2em; color: var(--purple); text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-cta {
+      font-size: 0.78rem; font-weight: 700; color: #fff;
+      background: var(--purple); border-radius: 999px;
+      padding: 8px 16px; text-decoration: none;
+    }
+
+    /* PAGE */
+    .page {
+      max-width: 720px; margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    .guide-header { margin-bottom: 40px; }
+    .guide-tag {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.9rem, 4.4vw, 2.8rem);
+      line-height: 1.12; color: var(--text);
+      margin-bottom: 16px;
+    }
+    .lede {
+      font-size: 1.05rem; line-height: 1.7; color: var(--text-muted);
+    }
+
+    /* SECTIONS */
+    .guide-section {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem; line-height: 1.25; font-weight: 400;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    h3 {
+      font-size: 0.98rem; font-weight: 700; color: var(--text);
+      margin: 20px 0 6px;
+    }
+    h3:first-of-type { margin-top: 4px; }
+    p {
+      font-size: 0.95rem; line-height: 1.78;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--text); font-weight: 600; }
+    ul {
+      margin: 8px 0 12px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    ul li {
+      font-size: 0.95rem; line-height: 1.65; color: var(--text-muted);
+    }
+    a { color: var(--purple); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* CTA */
+    .cta {
+      background: var(--purple);
+      border-radius: 16px;
+      padding: 32px;
+      margin: 32px 0 16px;
+      text-align: center;
+      color: #fff;
+    }
+    .cta h2 { color: #fff; margin-bottom: 8px; }
+    .cta p { color: rgba(255,255,255,0.82); margin-bottom: 20px; }
+    .store-buttons {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #0F0A2E; color: #fff;
+      border-radius: 10px; padding: 12px 20px;
+      font-size: 0.88rem; font-weight: 600;
+      text-decoration: none;
+    }
+    .store-btn:hover { text-decoration: none; opacity: 0.9; }
+    .store-btn img { width: 18px; height: 18px; }
+
+    /* FAQ */
+    details {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:first-of-type { border-top: none; padding-top: 4px; }
+    summary {
+      cursor: pointer;
+      font-size: 0.95rem; font-weight: 600; color: var(--text);
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; float: right; color: var(--purple); font-weight: 700; }
+    details[open] summary::after { content: '–'; }
+    details p { margin-top: 8px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.71rem; color: var(--text-dim);
+      margin-top: 48px;
+    }
+    footer a { color: var(--text-dim); text-decoration: none; }
+    footer a:hover { color: var(--teal); }
+
+    @media (max-width: 600px) {
+      .guide-section { padding: 22px 18px; }
+      .cta { padding: 26px 18px; }
+      .page { padding: 36px 16px 72px; }
+    }
+  </style>
+</head>
+<body>
+<script>
+  /* Store-button tap → Meta `Lead`, same as the homepage (see the comment
+     there for why it's Lead and not a custom event). */
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.store-btn');
+    if (!btn || typeof fbq !== 'function') return;
+    fbq('track', 'Lead', {
+      content_name: btn.href.includes('apps.apple.com') ? 'ios' : 'android'
+    });
+  });
+</script>
+
+<nav class="nav">
+  <a href="./" class="wordmark">OFFUNIT&trade;</a>
+  <a href="#get-the-app" class="nav-cta">Get the app</a>
+</nav>
+
+<main class="page">
+
+  <header class="guide-header">
+    <p class="guide-tag">Friends on nights</p>
+    <h1>Making friends when you work night shift</h1>
+    <p class="lede">Making friends when you work night shift is mostly a scheduling problem. Your free time lands when everyone else is at work or asleep, and your own sleep lands in the middle of their evenings. Here's how to work with that instead of against it.</p>
+  </header>
+
+  <section class="guide-section">
+    <h2>Why friendships stall on nights</h2>
+    <p>Friendships usually grow from small, repeated contact: the same people, the same place, week after week. Night shift breaks that in a few ways:</p>
+    <ul>
+      <li><strong>Evenings are gone.</strong> Dinners, game nights and "come over after work" all happen while you're clocked in or getting ready to be.</li>
+      <li><strong>Your weekend doesn't match theirs.</strong> A Tuesday and Wednesday off is a great two days with no one to spend them with.</li>
+      <li><strong>Sleep takes the social window.</strong> After a stretch of nights, the hours other people use to text back are the hours you're asleep.</li>
+      <li><strong>Invites dry up.</strong> If you've said "I can't, I'm working" enough times, people stop asking. It's not personal, but it feels that way.</li>
+    </ul>
+    <p>Knowing it's structural helps. You aren't bad at this. The calendar is just stacked against you.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>Practical ways to make friends on night shift</h2>
+    <h3>Start with the people already awake</h3>
+    <p>Your coworkers on nights are the easiest first friends. You already share a schedule and a lot of context. Suggest something small that fits both of your sleep windows, like breakfast right after shift.</p>
+    <h3>Make one repeatable thing</h3>
+    <p>A one-off plan takes a lot of effort to set up. A standing one doesn't. "Pancakes after the last night of the stretch" or "a walk every first day off" turns into a habit, and habits are what friendships are built from.</p>
+    <h3>Use the daytime gaps</h3>
+    <p>Gyms, climbing walls, running groups, dog parks and coffee shops are quiet and friendly at 8 or 9 in the morning. The people there are often shift workers, retirees or remote workers, all of whom are free when you are.</p>
+    <h3>Say your schedule up front</h3>
+    <p>Telling a new acquaintance "I work nights, so mornings and Tuesdays are my best bet" saves both of you a lot of back-and-forth. People tend to respect that more than a string of last-minute cancellations.</p>
+    <h3>Keep one anchor outside your shift</h3>
+    <p>Friends from your last job, school or hometown can stay close over text or video call. Pick a recurring time, even a short one, so it doesn't depend on whoever happens to have a free evening.</p>
+    <h3>Protect your sleep while you do it</h3>
+    <p>It's tempting to skip sleep to make plans work. A few weeks of that and you're too tired to enjoy the people you're seeing. Say yes to the plan that fits your schedule and a clear no to the one that doesn't.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>Finding friends who are up when you are</h2>
+    <p>The hardest part is simply meeting people with a similar schedule, especially if you've just moved. OFFUNIT's Friends mode is one option.</p>
+    <p>OFFUNIT is a free social, dating and networking app for people who work shifts in nursing, healthcare and emergency services. It started as an app for nurses, and nurses are still the core. Other healthcare workers and first responders can join too. One profile covers four parts:</p>
+    <ul>
+      <li><strong>Dating.</strong> A swipe deck, with shift type shown on profiles.</li>
+      <li><strong>Friends.</strong> The same swipe idea with no romance, useful if you're new in town or tired of explaining your hours.</li>
+      <li><strong>Networking.</strong> Show your certs and specialty, and find mentors.</li>
+      <li><strong>OffFeed.</strong> A feed for memes, wins and real talk from people on shift.</li>
+    </ul>
+    <p>Because profiles show whether someone works days, nights or rotating, you can look for other night shifters directly. With "Who you see" you choose which job groups appear in your deck: nursing, healthcare, first responders, or any mix. That's free.</p>
+    <p>A few honest caveats. OFFUNIT is new, so some cities are quiet. RN license verification is optional and free, but only RNs can verify right now, and plenty of members are unverified, including students and CNAs. Profiles tell you who you're talking to, but use the same common sense you'd use anywhere, and meet in public first.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>How to keep a friendship going once you've found one</h2>
+    <ul>
+      <li><strong>Reach out on your terms.</strong> Send a message when you're awake and they're likely to be, and don't expect an instant reply.</li>
+      <li><strong>Share your schedule.</strong> A quick "here's what my next two weeks look like" makes planning easier for both of you.</li>
+      <li><strong>Be the one who suggests.</strong> Most people are glad to be asked. If you wait for an invite, a night shifter will often wait a long time.</li>
+      <li><strong>Be generous about reschedules.</strong> When your plans get moved around, you know how it feels. Do the same for them.</li>
+    </ul>
+  </section>
+
+  <section class="cta" id="get-the-app">
+    <h2>Try OFFUNIT free</h2>
+    <p>Friends, dating and networking for people who work shifts. iPhone and Android.</p>
+    <div class="store-buttons">
+      <a class="store-btn" href="https://apps.apple.com/us/app/id6779308757" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/appstore/ffffff" alt="" aria-hidden="true" />
+        App Store
+      </a>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.mabulayla.offunit" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/googleplay/ffffff" alt="" aria-hidden="true" />
+        Google Play
+      </a>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Questions people ask</h2>
+    <details>
+      <summary>How do I make friends when I work night shift?</summary>
+      <p>Start with people on the same schedule: coworkers on nights, other shift workers, and anyone who's up when you are. Build a few small, repeatable routines, like a post-shift breakfast or a standing day-off walk, and use a friends-focused app or group so you're not relying on daytime events.</p>
+    </details>
+    <details>
+      <summary>Why is it so hard to make friends on nights?</summary>
+      <p>Most social plans happen in the evening and on weekends, which are your working hours or your sleep. Friendships also grow through repeated, low-effort contact, and nights cut that down. It's a scheduling problem, not a personality problem.</p>
+    </details>
+    <details>
+      <summary>Is there an app for making friends who work night shift?</summary>
+      <p>OFFUNIT has a Friends mode: the same idea as dating, with no romance. Profiles show shift type (days, nights or rotating), so night shifters can find each other. It's free on iPhone and Android, and it's new, so some cities are quieter than others.</p>
+    </details>
+    <details>
+      <summary>Do I need to be a nurse to use OFFUNIT's Friends mode?</summary>
+      <p>No. OFFUNIT started as an app for nurses, and nurses are still the core, but other healthcare workers and first responders can join too. You choose which job groups show up in your deck with "Who you see", which is free.</p>
+    </details>
+    <details>
+      <summary>Is OFFUNIT free?</summary>
+      <p>Yes. Creating a profile, swiping, matching and messaging are free. OFFUNIT+ and Spark and Boost packs are optional paid extras, and you don't need them to use the app.</p>
+    </details>
+  </section>
+
+  <section class="guide-section">
+    <h2>More guides</h2>
+    <ul class="more-guides">
+      <li><a href="./dating-app-for-nurses">A dating app for nurses</a></li>
+      <li><a href="./making-friends-as-a-travel-nurse">Making friends as a travel nurse</a></li>
+      <li><a href="./dating-app-for-healthcare-workers">A dating app for healthcare workers</a></li>
+      <li><a href="./dating-app-for-firefighters">A dating app for firefighters</a></li>
+      <li><a href="./dating-app-for-paramedics-and-emts">A dating app for paramedics and EMTs</a></li>
+      <li><a href="./dating-app-for-police-officers">A dating app for police officers</a></li>
+      <li><a href="./dating-when-you-work-night-shift">Dating when you work night shift</a></li>
+      <li><a href="./dating-a-nurse">What to know about dating a nurse</a></li>
+      <li><a href="./dating-a-firefighter">What to know about dating a firefighter</a></li>
+      <li><a href="./dating-a-police-officer">What to know about dating a police officer</a></li>
+      <li><a href="./dating-as-a-travel-nurse">Dating as a travel nurse</a></li>
+      <li><a href="./when-both-partners-work-in-healthcare">When both partners work in healthcare</a></li>
+      <li><a href="./dating-app-for-first-responders">A dating app for first responders</a></li>
+      <li><a href="./making-friends-as-a-new-grad-nurse">Making friends as a new grad nurse</a></li>
+      <li><a href="./networking-for-nurses">Networking for nurses</a></li>
+      <li><a href="./dating-during-residency">Dating during residency</a></li>
+      <li><a href="./dating-as-a-911-dispatcher">Dating as a 911 dispatcher</a></li>
+      <li><a href="./dating-as-a-pharmacist">Dating as a pharmacist</a></li>
+      <li><a href="./dating-as-an-er-or-icu-nurse">Dating as an ER or ICU nurse</a></li>
+      <li><a href="./making-friends-as-a-new-firefighter-or-paramedic">Making friends as a new firefighter or paramedic</a></li>
+      <li><a href="./dating-a-paramedic">What to know about dating a paramedic or EMT</a></li>
+      <li><a href="./dating-a-doctor">What to know about dating a doctor</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 OFFUNIT&trade; is a product of <a href="https://moebrosenterprises.com/" target="_blank" rel="noopener">Moe &amp; Bros Enterprises, LLC</a> &nbsp;&middot;&nbsp; <a href="./">offunit.app</a> &nbsp;&middot;&nbsp; <a href="./privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="./terms.html">Terms of Service</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@offunit.app">contact@offunit.app</a></p>
+</footer>
+
+</body>
+</html>
