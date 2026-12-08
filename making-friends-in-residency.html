@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Making Friends in Residency: A Guide for Busy Residents — OFFUNIT</title>
+  <meta name="description" content="Making friends in residency is hard when you moved for it and work call. Practical ways to meet people, plus how OFFUNIT's free Friends mode can help." />
+  <link rel="canonical" href="https://offunit.app/making-friends-in-residency" />
+
+  <meta property="og:title" content="Making friends in residency when you're always on call" />
+  <meta property="og:description" content="Practical ways to meet people when you moved for residency and work call." />
+  <meta property="og:image" content="https://offunit.app/offunitsocialpic.png" />
+  <meta property="og:url" content="https://offunit.app/making-friends-in-residency" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="OFFUNIT" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- The FAQ below, restated as data. Google can show these as expandable
+       answers under the result, and AI assistants quote them directly. Keep
+       the wording in sync with the visible FAQ section. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you make friends in residency?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start with the people you already see every week: your co-residents, your call team and the nurses on your rotation. Say yes to small, low-effort plans like a post-call breakfast or a walk, then add something outside medicine, like a gym class or a rec league, so your whole social life isn't the hospital."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I moved to a new city for residency and know nobody?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "That's common, since residency placement doesn't depend on where your friends live. Use orientation week to exchange numbers, start a group chat, and pick one recurring plan, like a weekly dinner, that doesn't need to be rescheduled every time someone is on call."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there an app for making friends as a resident?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "OFFUNIT has a Friends mode, which works like the dating deck without the romance. You choose which job groups you see, so you can look for other residents and healthcare workers near you. It's free on iPhone and Android, and it's new, so some cities are quieter than others."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I have to verify my job on OFFUNIT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Verification is optional and free. Physicians and residents can verify through the NPI registry and get a verified badge. Plenty of members haven't verified, so use the same judgment you would with anyone you meet online."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stay close to friends when my schedule keeps changing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Keep plans small and easy to move. Send your schedule once it's out, suggest two or three possible days instead of one, and use short check-ins like a voice memo or a text between patients. A friendship can survive a cancelled dinner. It's harder to survive going quiet for three months."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Meta Pixel — same ID as the homepage, so visitors from search land in
+       the same retargeting audiences as visitors from ads. -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1378046891047402');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1378046891047402&ev=PageView&noscript=1"
+  /></noscript>
+
+  <style>
+    :root {
+      --purple:      #5858C8;
+      --purple-soft: #EDEAFF;
+      --teal:        #0099A8;
+      --blush:       #CC4070;
+      --text:        #0F0A2E;
+      --text-muted:  #5A5480;
+      --text-dim:    #9490B8;
+      --border:      rgba(88, 88, 200, 0.14);
+      --bg:          #EDEAFF;
+      --bg-alt:      #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    .nav {
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .wordmark {
+      font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.2em; color: var(--purple); text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-cta {
+      font-size: 0.78rem; font-weight: 700; color: #fff;
+      background: var(--purple); border-radius: 999px;
+      padding: 8px 16px; text-decoration: none;
+    }
+
+    /* PAGE */
+    .page {
+      max-width: 720px; margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+
+    .guide-header { margin-bottom: 40px; }
+    .guide-tag {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.9rem, 4.4vw, 2.8rem);
+      line-height: 1.12; color: var(--text);
+      margin-bottom: 16px;
+    }
+    .lede {
+      font-size: 1.05rem; line-height: 1.7; color: var(--text-muted);
+    }
+
+    /* SECTIONS */
+    .guide-section {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem; line-height: 1.25; font-weight: 400;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    h3 {
+      font-size: 0.98rem; font-weight: 700; color: var(--text);
+      margin: 20px 0 6px;
+    }
+    h3:first-of-type { margin-top: 4px; }
+    p {
+      font-size: 0.95rem; line-height: 1.78;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--text); font-weight: 600; }
+    ul {
+      margin: 8px 0 12px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    ul li {
+      font-size: 0.95rem; line-height: 1.65; color: var(--text-muted);
+    }
+    a { color: var(--purple); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* CTA */
+    .cta {
+      background: var(--purple);
+      border-radius: 16px;
+      padding: 32px;
+      margin: 32px 0 16px;
+      text-align: center;
+      color: #fff;
+    }
+    .cta h2 { color: #fff; margin-bottom: 8px; }
+    .cta p { color: rgba(255,255,255,0.82); margin-bottom: 20px; }
+    .store-buttons {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .store-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #0F0A2E; color: #fff;
+      border-radius: 10px; padding: 12px 20px;
+      font-size: 0.88rem; font-weight: 600;
+      text-decoration: none;
+    }
+    .store-btn:hover { text-decoration: none; opacity: 0.9; }
+    .store-btn img { width: 18px; height: 18px; }
+
+    /* FAQ */
+    details {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:first-of-type { border-top: none; padding-top: 4px; }
+    summary {
+      cursor: pointer;
+      font-size: 0.95rem; font-weight: 600; color: var(--text);
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; float: right; color: var(--purple); font-weight: 700; }
+    details[open] summary::after { content: '–'; }
+    details p { margin-top: 8px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.71rem; color: var(--text-dim);
+      margin-top: 48px;
+    }
+    footer a { color: var(--text-dim); text-decoration: none; }
+    footer a:hover { color: var(--teal); }
+
+    @media (max-width: 600px) {
+      .guide-section { padding: 22px 18px; }
+      .cta { padding: 26px 18px; }
+      .page { padding: 36px 16px 72px; }
+    }
+  </style>
+</head>
+<body>
+<script>
+  /* Store-button tap → Meta `Lead`, same as the homepage (see the comment
+     there for why it's Lead and not a custom event). */
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.store-btn');
+    if (!btn || typeof fbq !== 'function') return;
+    fbq('track', 'Lead', {
+      content_name: btn.href.includes('apps.apple.com') ? 'ios' : 'android'
+    });
+  });
+</script>
+
+<nav class="nav">
+  <a href="./" class="wordmark">OFFUNIT&trade;</a>
+  <a href="#get-the-app" class="nav-cta">Get the app</a>
+</nav>
+
+<main class="page">
+
+  <header class="guide-header">
+    <p class="guide-tag">Friends for residents</p>
+    <h1>Making friends in residency when you're always on call</h1>
+    <p class="lede">You moved to a new city, you work more hours than anyone you know, and the people you'd like to hang out with are post-call and asleep. Making friends in residency is mostly a scheduling problem, and it has some workable answers.</p>
+  </header>
+
+  <section class="guide-section">
+    <h2>Why making friends in residency is so hard</h2>
+    <ul>
+      <li><strong>You probably moved for it.</strong> Residency placement doesn't care where your friends live, so many people start intern year in a city where they know no one.</li>
+      <li><strong>The hours are long.</strong> Duty hours are capped at 80 a week, averaged over four weeks, with a day in seven free of clinical duties, also averaged. That cap is the ceiling, not the typical easy week. Add studying and sleep and there's very little left over.</li>
+      <li><strong>Your schedule isn't shared.</strong> Even in your own class, you're on different rotations, different call nights, and different weekends off.</li>
+      <li><strong>Your old friends are in another time zone of life.</strong> They have 9-to-5 jobs and weekends. Staying close works, but it can't be your only plan.</li>
+      <li><strong>You're tired in a way that makes new people feel like effort.</strong> Meeting someone new feels like one more thing on a list.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section">
+    <h2>Start with the people already in your building</h2>
+    <h3>Your co-residents</h3>
+    <p>You have the same stress, the same pager and the same confusion about how the EHR works. Exchange numbers early, start a group chat in orientation week, and be the person who suggests the first thing. Someone usually will be relieved that you did.</p>
+    <h3>Nurses, techs and therapists on your rotations</h3>
+    <p>Some of the best friendships in a hospital cross roles. People who work the same nights you do will understand your schedule better than most of your family. Be friendly on the unit, learn names, and keep the invitation low-key. A coffee run is plenty.</p>
+    <h3>Residents a year or two ahead</h3>
+    <p>They know which restaurants are open after 11pm, which neighborhoods are worth living in, and which attendings to ask about what. They also remember how it felt to be new.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>Plans that survive a call schedule</h2>
+    <ul>
+      <li><strong>Pick a recurring slot, not a date.</strong> "Most Sunday mornings I'm off, want to get breakfast?" is easier to keep than a plan for the 14th.</li>
+      <li><strong>Use post-call windows.</strong> A late breakfast or a short walk before you sleep can be a real plan with another resident or a night-shift nurse. Be honest about your cutoff time.</li>
+      <li><strong>Keep the group loose.</strong> A standing dinner where people come when they can works better than a plan that requires everyone.</li>
+      <li><strong>Share your schedule early.</strong> When your block schedule comes out, send it. Friends can plan around what they can see.</li>
+      <li><strong>Make it cheap and close.</strong> A place ten minutes from the hospital gets used. A great place across town doesn't.</li>
+    </ul>
+  </section>
+
+  <section class="guide-section">
+    <h2>Build one thing outside medicine</h2>
+    <p>It helps to have at least one place where nobody asks what your specialty is. A climbing gym, a run club, a rec league, a pottery class, a church or a volunteer group all work. Choose something with a drop-in format, so missing three weeks in a row because of nights doesn't mean you're out.</p>
+    <p>The goal isn't to become a different person. It's to have a few people who know you as something besides your PGY year.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>Keeping the friends you already have</h2>
+    <p>Moving doesn't end old friendships, but they need a different shape. Short and frequent beats long and rare. A voice memo from the parking garage counts. So does a standing call on the same weekday, even if it gets pushed back sometimes.</p>
+    <p>Tell people what's going on. "I'm on nights until the 20th, I'll be bad at texting but I'm thinking of you" keeps a friendship alive better than silence.</p>
+  </section>
+
+  <section class="guide-section">
+    <h2>Where OFFUNIT fits in</h2>
+    <p>OFFUNIT is a free social, dating and networking app for people who work shifts in nursing, healthcare and emergency services. It started as an app for nurses, and nurses are still the core. Physicians and residents are in the Healthcare group, alongside PAs, pharmacists, respiratory therapists and techs.</p>
+    <ul>
+      <li><strong>Friends mode</strong> is the swipe deck without the romance. It's useful if you just moved and want people who get the schedule.</li>
+      <li><strong>Who you see</strong> is free. You pick which job groups show up in your deck, whether that's healthcare only, healthcare plus nursing, or any mix.</li>
+      <li><strong>Profiles show shift type</strong>, so you can find people who are also on nights or rotating.</li>
+      <li><strong>Networking mode</strong> lets you show your specialty and find mentors.</li>
+    </ul>
+    <p>Verification is optional and free. Doctors verify through the NPI registry and get a badge, but many members haven't verified, so use normal judgment and meet in public first. It's new, so some cities are quiet. Patient information is off-limits.</p>
+  </section>
+
+  <section class="cta" id="get-the-app">
+    <h2>Try OFFUNIT free</h2>
+    <p>Friends, dating and networking for people on shift work. iPhone and Android.</p>
+    <div class="store-buttons">
+      <a class="store-btn" href="https://apps.apple.com/us/app/id6779308757" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/appstore/ffffff" alt="" aria-hidden="true" />
+        App Store
+      </a>
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.mabulayla.offunit" target="_blank" rel="noopener">
+        <img src="https://cdn.simpleicons.org/googleplay/ffffff" alt="" aria-hidden="true" />
+        Google Play
+      </a>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2>Questions people ask</h2>
+    <details>
+      <summary>How do you make friends in residency?</summary>
+      <p>Start with the people you already see every week: your co-residents, your call team and the nurses on your rotation. Say yes to small, low-effort plans like a post-call breakfast or a walk, then add something outside medicine, like a gym class or a rec league, so your whole social life isn't the hospital.</p>
+    </details>
+    <details>
+      <summary>What if I moved to a new city for residency and know nobody?</summary>
+      <p>That's common, since residency placement doesn't depend on where your friends live. Use orientation week to exchange numbers, start a group chat, and pick one recurring plan, like a weekly dinner, that doesn't need to be rescheduled every time someone is on call.</p>
+    </details>
+    <details>
+      <summary>Is there an app for making friends as a resident?</summary>
+      <p>OFFUNIT has a Friends mode, which works like the dating deck without the romance. You choose which job groups you see, so you can look for other residents and healthcare workers near you. It's free on iPhone and Android, and it's new, so some cities are quieter than others.</p>
+    </details>
+    <details>
+      <summary>Do I have to verify my job on OFFUNIT?</summary>
+      <p>No. Verification is optional and free. Physicians and residents can verify through the NPI registry and get a verified badge. Plenty of members haven't verified, so use the same judgment you would with anyone you meet online.</p>
+    </details>
+    <details>
+      <summary>How do I stay close to friends when my schedule keeps changing?</summary>
+      <p>Keep plans small and easy to move. Send your schedule once it's out, suggest two or three possible days instead of one, and use short check-ins like a voice memo or a text between patients. A friendship can survive a cancelled dinner. It's harder to survive going quiet for three months.</p>
+    </details>
+  </section>
+
+  <section class="guide-section">
+    <h2>More guides</h2>
+    <ul class="more-guides">
+      <li><a href="./making-friends-as-a-travel-nurse">Making friends as a travel nurse</a></li>
+      <li><a href="./dating-app-for-healthcare-workers">A dating app for healthcare workers</a></li>
+      <li><a href="./dating-app-for-firefighters">A dating app for firefighters</a></li>
+      <li><a href="./dating-app-for-paramedics-and-emts">A dating app for paramedics and EMTs</a></li>
+      <li><a href="./dating-app-for-police-officers">A dating app for police officers</a></li>
+      <li><a href="./dating-when-you-work-night-shift">Dating when you work night shift</a></li>
+      <li><a href="./dating-a-nurse">What to know about dating a nurse</a></li>
+      <li><a href="./dating-a-firefighter">What to know about dating a firefighter</a></li>
+      <li><a href="./dating-a-police-officer">What to know about dating a police officer</a></li>
+      <li><a href="./dating-as-a-travel-nurse">Dating as a travel nurse</a></li>
+      <li><a href="./when-both-partners-work-in-healthcare">When both partners work in healthcare</a></li>
+      <li><a href="./dating-app-for-first-responders">A dating app for first responders</a></li>
+      <li><a href="./making-friends-as-a-new-grad-nurse">Making friends as a new grad nurse</a></li>
+      <li><a href="./networking-for-nurses">Networking for nurses</a></li>
+      <li><a href="./dating-during-residency">Dating during residency</a></li>
+      <li><a href="./dating-as-a-911-dispatcher">Dating as a 911 dispatcher</a></li>
+      <li><a href="./dating-as-a-pharmacist">Dating as a pharmacist</a></li>
+      <li><a href="./dating-as-an-er-or-icu-nurse">Dating as an ER or ICU nurse</a></li>
+      <li><a href="./making-friends-as-a-new-firefighter-or-paramedic">Making friends as a new firefighter or paramedic</a></li>
+      <li><a href="./dating-a-paramedic">What to know about dating a paramedic or EMT</a></li>
+      <li><a href="./dating-a-doctor">What to know about dating a doctor</a></li>
+      <li><a href="./making-friends-when-you-work-night-shift">Making friends when you work night shift</a></li>
+      <li><a href="./best-apps-for-nurses">The best apps for nurses</a></li>
+    </ul>
+  </section>
+
+  <section class="guide-section">
+    <h2>More guides</h2>
+    <ul class="more-guides">
+      <li><a href="./dating-app-for-nurses">A dating app for nurses</a></li>
+      <li><a href="./making-friends-as-a-travel-nurse">Making friends as a travel nurse</a></li>
+      <li><a href="./dating-app-for-healthcare-workers">A dating app for healthcare workers</a></li>
+      <li><a href="./dating-app-for-firefighters">A dating app for firefighters</a></li>
+      <li><a href="./dating-app-for-paramedics-and-emts">A dating app for paramedics and EMTs</a></li>
+      <li><a href="./dating-app-for-police-officers">A dating app for police officers</a></li>
+      <li><a href="./dating-when-you-work-night-shift">Dating when you work night shift</a></li>
+      <li><a href="./dating-a-nurse">What to know about dating a nurse</a></li>
+      <li><a href="./dating-a-firefighter">What to know about dating a firefighter</a></li>
+      <li><a href="./dating-a-police-officer">What to know about dating a police officer</a></li>
+      <li><a href="./dating-as-a-travel-nurse">Dating as a travel nurse</a></li>
+      <li><a href="./when-both-partners-work-in-healthcare">When both partners work in healthcare</a></li>
+      <li><a href="./dating-app-for-first-responders">A dating app for first responders</a></li>
+      <li><a href="./making-friends-as-a-new-grad-nurse">Making friends as a new grad nurse</a></li>
+      <li><a href="./networking-for-nurses">Networking for nurses</a></li>
+      <li><a href="./dating-during-residency">Dating during residency</a></li>
+      <li><a href="./dating-as-a-911-dispatcher">Dating as a 911 dispatcher</a></li>
+      <li><a href="./dating-as-a-pharmacist">Dating as a pharmacist</a></li>
+      <li><a href="./dating-as-an-er-or-icu-nurse">Dating as an ER or ICU nurse</a></li>
+      <li><a href="./making-friends-as-a-new-firefighter-or-paramedic">Making friends as a new firefighter or paramedic</a></li>
+      <li><a href="./dating-a-paramedic">What to know about dating a paramedic or EMT</a></li>
+      <li><a href="./dating-a-doctor">What to know about dating a doctor</a></li>
+      <li><a href="./making-friends-when-you-work-night-shift">Making friends when you work night shift</a></li>
+      <li><a href="./best-apps-for-nurses">The best apps for nurses</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 OFFUNIT&trade; is a product of <a href="https://moebrosenterprises.com/" target="_blank" rel="noopener">Moe &amp; Bros Enterprises, LLC</a> &nbsp;&middot;&nbsp; <a href="./">offunit.app</a> &nbsp;&middot;&nbsp; <a href="./privacy.html">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="./terms.html">Terms of Service</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@offunit.app">contact@offunit.app</a></p>
+</footer>
+
+</body>
+</html>
