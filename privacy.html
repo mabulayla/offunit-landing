@@ -176,7 +176,7 @@
   <div class="policy-header">
     <p class="policy-tag">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="policy-meta">Version 2.24 &nbsp;·&nbsp; Effective December 16, 2026 &nbsp;·&nbsp; Applies to the OFFUNIT mobile app, waitlist, and website</p>
+    <p class="policy-meta">Version 2.25 &nbsp;·&nbsp; Effective December 17, 2026 &nbsp;·&nbsp; Applies to the OFFUNIT mobile app, waitlist, and website</p>
   </div>
 
   <div class="policy-section">
@@ -223,7 +223,7 @@
     </ul>
     <p><strong>What we do not collect:</strong></p>
     <ul>
-      <li>Credit card or bank details. All payments are processed entirely by Apple's App Store or Google Play, and we never see your payment credentials</li>
+      <li>Your full card number, card security code, or bank account details. Payments in the app are processed by Apple's App Store or Google Play, and payments on our web checkout by Stripe (see Section 6)</li>
       <li>Protected Health Information (PHI) or any patient data. Sharing it is prohibited (see Section 8)</li>
     </ul>
   </div>
@@ -303,7 +303,8 @@
       <li><strong>Google Cloud (Vision API)</strong> — checks whether a new account's first profile photo appears elsewhere on the web (the image only; see Section 3)</li>
       <li><strong>Sentry</strong> — crash and error reporting</li>
       <li><strong>PostHog</strong> — product analytics (app usage events, stored in the United States), linked to your account by an internal ID rather than your name or email. Your IP address is discarded, not stored with these events</li>
-      <li><strong>RevenueCat</strong> — subscription management (receives purchase receipts from Apple/Google, not your payment details)</li>
+      <li><strong>RevenueCat</strong> — subscription management (receives purchase records from Apple, Google and Stripe, not your payment details)</li>
+      <li><strong>Stripe</strong> — payment processing when you choose to pay for OFFUNIT+ on our web checkout (offered on iPhone to App Store accounts in the United States). Stripe collects your card or Apple Pay details, your email address, and billing details such as your name, country and ZIP code, and uses information about your device and connection to prevent fraud. In our Stripe account we can see your email address, your card's brand and last four digits, and your payment history, which we use only to answer billing questions and handle refunds. Stripe handles your payment details under its own <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>, including if you choose to save your card with Stripe's Link</li>
       <li><strong>GIPHY</strong> — GIF search for the featured GIF on your profile. Your search terms, a randomly generated session identifier, and which GIF you select are sent to GIPHY. GIPHY requires this to serve results and measure usage. The identifier is not your OFFUNIT account ID and does not tell GIPHY who you are</li>
       <li><strong>KLIPY</strong> — GIF search in chat. Your search terms, a randomly generated identifier stored on your device, and which GIF you send are sent to KLIPY. KLIPY requires this to serve results and measure usage. The identifier is not your OFFUNIT account ID and does not tell KLIPY who you are. A GIF you send is saved in the conversation as a link to KLIPY, and it loads straight from KLIPY's servers, so KLIPY receives the IP address of each device that shows it, including your match's</li>
       <li><strong>Google / Apple</strong> — sign-in, if you choose social login; the app checks described in Section 1 (Apple App Attest, Google Play Integrity); and, on Android, the restore key that signs you back in on a new phone</li>
@@ -318,11 +319,13 @@
   <div class="policy-section">
     <h2>6. Purchases &amp; Paid Features</h2>
     <p>OFFUNIT offers an optional subscription (OFFUNIT+) and optional one-time purchases (Spark packs, and Boost packs when they are offered). Everything essential to the platform, including profile creation, matching, messaging, the OffFeed, and verification, remains free.</p>
-    <p><strong>How payment works:</strong> all purchases are made through the Apple App Store or Google Play. Apple or Google collects your payment, and we receive only a purchase receipt confirming what you bought. We never receive or store your card number, bank details, or billing address. We use <strong>RevenueCat</strong> to validate those receipts and tell our servers what you are entitled to.</p>
-    <p><strong>What we store:</strong> your subscription status and renewal date, your remaining Spark and Boost balances, when a Boost was activated and when it expires, and whether a Boost has already been returned once.</p>
+    <p><strong>How payment works:</strong> purchases in the app are made through the Apple App Store or Google Play. Apple or Google collects your payment, and we receive only a purchase receipt confirming what you bought.</p>
+    <p><strong>Paying on the web:</strong> on iPhone, if your App Store account is in the United States, you can also choose to pay for OFFUNIT+ on our web checkout. The app opens a secure checkout page run by <strong>Stripe</strong>, our payment processor, where you pay with Apple Pay or a card. Your card details go straight to Stripe and never pass through OFFUNIT's servers. The app gives the checkout your OFFUNIT account ID (not your name or email), so the purchase unlocks OFFUNIT+ on your account. Stripe asks for your email address to send your receipts and your billing page link.</p>
+    <p>However you pay, we use <strong>RevenueCat</strong> to validate the purchase and tell our servers what you are entitled to. We never receive or store your full card number, card security code, or bank details.</p>
+    <p><strong>What we store:</strong> whether you paid through the App Store, Google Play or the web, your subscription status and renewal date, your remaining Spark and Boost balances, when a Boost was activated and when it expires, and whether a Boost has already been returned once.</p>
     <p><strong>Boost:</strong> when you activate a Boost, your profile is placed near the front of other members' decks for 24 hours. To decide where it appears, we use your age and age-range preferences and those of the members viewing the deck, so a Boost only reaches people whose preferences include you and who fall within yours. While it is active, we count how many times your profile was shown and how many Pages and Sparks you received. We use those counts to show you the result and to return the Boost to your balance if nobody Paged or Sparked you. These are totals only: the Boost screen does not tell you who saw you, and we do not tell other members that the profile they are seeing was boosted.</p>
     <div class="policy-note">
-      <p>Sparks and Boosts are virtual items with no cash value. If you delete your account, any unused balance is lost. See our <a href="./terms.html">Terms of Service</a> for the full purchase and refund terms.</p>
+      <p>Sparks and Boosts are virtual items with no cash value. If you delete your account, any unused balance is lost. Records of web payments (amount, date, and the email used at checkout) stay with Stripe, and in our Stripe account, after you delete your OFFUNIT account, for as long as tax, accounting and fraud-prevention rules require. See our <a href="./terms.html">Terms of Service</a> for the full purchase and refund terms.</p>
     </div>
   </div>
 
