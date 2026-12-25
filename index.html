@@ -59,8 +59,9 @@
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./demo.css" />
 
   <!-- Meta Pixel -->
   <script>
@@ -170,10 +171,17 @@
     }
 
     /* ── HERO ── */
+    @property --glow { syntax: '<color>'; inherits: true; initial-value: rgba(88,88,200,.13); }
+    .hero[data-mode="Dating"] { --glow: rgba(224,69,94,.17); }
+    .hero[data-mode="Friends"] { --glow: rgba(232,161,58,.26); }
+    .hero[data-mode="Networking"] { --glow: rgba(91,91,214,.26); }
+    ::selection { background: #D9D7FF; color: var(--text); }
+    a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 6px; }
     .hero {
-      padding: 72px 0 64px;
+      transition: --glow .7s;
+      padding: clamp(28px, 6vh, 72px) 0 56px;
       background:
-        radial-gradient(ellipse 70% 80% at 72% 40%, rgba(88,88,200,0.11) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 80% at 72% 40%, var(--glow) 0%, transparent 65%),
         radial-gradient(ellipse 50% 60% at 8% 85%, rgba(0,153,168,0.07) 0%, transparent 60%),
         var(--bg);
     }
@@ -187,7 +195,7 @@
     .eyebrow {
       display: inline-flex; align-items: center; gap: 10px;
       font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--teal);
+      text-transform: uppercase; color: #007682;
       margin-bottom: 18px;
     }
     .eyebrow::before {
@@ -197,8 +205,8 @@
 
     h1 {
       font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
-      line-height: 1.1; letter-spacing: -0.02em;
+      font-size: clamp(2.5rem, min(5.4vw, 9.4vh), 4.4rem);
+      line-height: 1.04; letter-spacing: -0.02em;
       color: var(--text); margin-bottom: 16px;
       text-wrap: balance;
     }
@@ -245,7 +253,7 @@
        so the frame only adds the hardware edge and the buttons. */
     .hero-device {
       position: relative; z-index: 1;
-      width: 292px;
+      width: clamp(250px, calc((100vh - 190px) * .46), 320px);
       padding: 9px;
       border-radius: 54px;
       background: linear-gradient(155deg, #3B3274 0%, #17133C 46%, #261E58 100%);
@@ -278,11 +286,7 @@
       aspect-ratio: 1206 / 2622;
       background: #1E1840;
     }
-    .hero-device-screen video {
-      width: 100%; height: 100%;
-      display: block;
-      object-fit: cover;
-    }
+    .hero-try { position: relative; z-index: 2; margin-top: 22px; text-align: center; font-size: .92rem; font-weight: 600; color: var(--text-muted); }
 
     /* Stickers in the store screenshots' voice. Decoration, so aria-hidden. */
     .hero-chip {
@@ -295,6 +299,8 @@
       box-shadow: 0 12px 28px rgba(16,12,36,0.18), 0 2px 6px rgba(16,12,36,0.10);
       animation: chipIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    .hero-phone-wrap .hero-chip { transition: opacity .25s, scale .25s var(--out); }
+    .hero-phone-wrap:has(.app-match.on) .hero-chip { opacity: 0 !important; scale: .94; animation: none; }
     .hero-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
     .hero-chip--verify {
       top: 21%; left: -64px;
@@ -325,8 +331,9 @@
       box-shadow: 0 8px 24px rgba(15,10,46,0.20);
     }
     .store-btn:hover  { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15,10,46,0.26); }
-    .store-btn:active { transform: translateY(0); }
-    .store-btn img { width: 18px; height: 18px; display: block; }
+    .store-btn:active { transform: scale(.97); }
+    .store-btn svg { width: 19px; height: 19px; display: block; fill: currentColor; }
+    .footer-socials svg { width: 19px; height: 19px; display: block; fill: currentColor; }
     .cta-band .store-buttons { justify-content: center; }
     .cta-band .store-btn { background: #fff; color: var(--purple); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
 
@@ -351,64 +358,31 @@
       text-wrap: balance;
     }
 
-    /* ── FEATURES ── */
-    .features-section {
-      padding: 80px 0;
-      background: var(--bg-alt);
+    /* ── STORY ── */
+    .story { padding: 112px 0 40px; background: #fff; position: relative; }
+    .story::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 46% 60vh at 78% 50%, var(--wash, rgba(224,69,94,.13)), transparent 70%) fixed;
     }
-    .features-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .feature-card {
-      padding: 28px 22px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .feature-card::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(88,88,200,0.05) 0%, rgba(0,153,168,0.03) 100%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-    }
-    .feature-card:hover {
-      border-color: rgba(88, 88, 200, 0.32);
-      box-shadow: 0 14px 40px rgba(88, 88, 200, 0.12);
-      transform: translateY(-5px);
-    }
-    .feature-card:hover::after { opacity: 1; }
-    .feature-icon {
-      width: 52px; height: 52px;
-      background: var(--purple-dim);
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem; margin-bottom: 18px;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .feature-card:hover .feature-icon {
-      transform: scale(1.1) rotate(-4deg);
-    }
-    /* Line icons in each mode's own colour from the app, so the red heart
-       here is the red Page button in the deck */
-    .feature-icon svg {
-      width: 26px; height: 26px;
-      fill: none; stroke: currentColor; stroke-width: 1.8;
-      stroke-linecap: round; stroke-linejoin: round;
-    }
-    .feature-icon--feed       { color: var(--purple); }
-    .feature-icon--dating     { color: #E0455E; background: rgba(224, 69, 94, 0.10); }
-    .feature-icon--friends    { color: #C7811F; background: rgba(232, 161, 58, 0.14); }
-    .feature-icon--networking { color: #5B5BD6; background: rgba(91, 91, 214, 0.10); }
-    .feature-title {
-      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--text); margin-bottom: 8px;
-    }
-    .feature-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.65; }
+    .story[data-mode="Friends"] { --wash: rgba(232,161,58,.20); }
+    .story[data-mode="Networking"] { --wash: rgba(91,91,214,.20); }
+    .story[data-mode="OffFeed"] { --wash: rgba(0,153,168,.17); }
+    .story .section-heading { text-align: left; font-size: clamp(2rem, 4.4vw, 3.4rem); max-width: 13ch; line-height: 1.08; letter-spacing: -.02em; margin-bottom: 0; }
+    .story-grid { display: grid; grid-template-columns: 1fr 420px; gap: 64px; position: relative; }
+    .step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; max-width: 440px; opacity: .28; transition: opacity .45s var(--out); }
+    .step.on { opacity: 1; }
+    @media (min-width: 861px) { .step:first-child, .step:last-child { min-height: calc(100vh - 68px); } }
+    .step h3 { font: 400 clamp(2.6rem, 6vw, 4.6rem)/1 'DM Serif Display', serif; letter-spacing: -.025em; margin-bottom: 18px; }
+    .step[data-step="Dating"] h3 { color: #CF3650; }
+    .step[data-step="Friends"] h3 { color: #9A6210; }
+    .step[data-step="Networking"] h3 { color: #5B5BD6; }
+    .step[data-step="OffFeed"] h3 { color: #007F8C; }
+    .step p { font-size: 1.15rem; line-height: 1.6; color: var(--text-muted); text-wrap: pretty; }
+    .step-phone { display: none; }
+    .story-stage { position: sticky; top: 68px; height: calc(100vh - 68px); display: grid; place-items: center; }
+    .story-stage .hero-device { width: min(300px, calc((100vh - 130px) * .46)); }
+    .story-feed { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transition: clip-path .6s var(--out); }
+    .story[data-mode="OffFeed"] .story-feed { clip-path: inset(0); }
 
     /* ── MOCKUP SHOWCASE ── */
     .showcase-section {
@@ -452,7 +426,8 @@
       scroll-behavior: smooth;
       /* Padding, not margin auto: it lets the first and last slide reach the
          centre of the viewport so every slide can be the active one. */
-      padding: 4px calc(50% - (clamp(232px, 60vw, 310px) / 2)) 8px;
+      padding: 30px calc(50% - (clamp(232px, 60vw, 310px) / 2)) 80px;
+      margin: -30px calc(50% - 50vw) -72px;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -509,6 +484,7 @@
     @media (prefers-reduced-motion: reduce) {
       .shots-track { scroll-behavior: auto; }
       .shot { transition: none; opacity: 1; transform: none; }
+      .step, .story-feed { transition: none; }
     }
 
     /* ── CITIES ── */
@@ -577,8 +553,16 @@
       }
       .hero-visual { order: 1; }
       .hero-phone-frame { width: 200px; }
-      .hero-device      { width: 236px; padding: 8px; border-radius: 45px; }
-      .hero-device-screen { border-radius: 37px; }
+      .hero-device      { width: 268px; padding: 8px; border-radius: 48px; }
+      .hero-device-screen { border-radius: 40px; }
+      .story { padding: 72px 0 8px; }
+      .story-grid { display: block; }
+      .story-stage { display: none; }
+      .step { min-height: 0; opacity: 1; max-width: none; padding: 48px 0 0; }
+      .step-phone { display: block; height: 400px; margin-top: 28px; overflow: hidden; padding-top: 6px;
+        -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+      .step-phone .hero-device { margin: 0 auto; box-shadow: none; }
+      .step-phone img { width: 100%; height: auto; display: block; }
       .hero-device::before { top: 86px; height: 20px; box-shadow: 0 34px 0 #2C2462, 0 68px 0 #2C2462; }
       .hero-device::after  { top: 122px; height: 56px; }
       .hero-chip { font-size: 0.72rem; padding: 7px 12px; }
@@ -595,9 +579,8 @@
     }
     @media (max-width: 680px) {
       .hero { padding: 44px 0 48px; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      
       .cta-band { padding: 64px 0; }
-      h1 { font-size: 2rem; }
 
       /* Horizontal swipe on mobile instead of hiding phones */
       .phones-row {
@@ -615,9 +598,6 @@
       .phone-center-wrap .phone-frame-dark { width: 175px; opacity: 1; }
       .phone-left  { transform: none; }
       .phone-right { transform: none; }
-    }
-    @media (max-width: 480px) {
-      .features-grid { grid-template-columns: 1fr; }
     }
 
     /* ── REVEAL SCROLL ANIMATIONS ── */
@@ -671,6 +651,30 @@
 </script>
 
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-heart" viewBox="0 0 512 512"><path d="M148 71Q148 71 148 71Q163 69 180 72Q216 80 247 110Q254 118 256 118Q258 118 267 109Q296 80 332 72Q339 70 352 70Q365 70 373 72Q407 79 431 103Q455 127 462 161Q473 217 441 281Q406 351 313 421Q284 443 272 450Q261 456 247 453Q241 451 224 439Q84 341 56 242Q43 197 50 162Q61 107 110 82Q127 73 148 71Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 512 512"><path d="M136 127Q136 127 136 127Q145 124 154 128Q157 130 207 179Q207 179 256 228L306 179Q347 137 354 132Q361 126 369 126Q375 127 378 128Q387 133 390 141Q394 151 390 160Q388 163 339 213Q339 213 290 262L339 311Q379 351 386 358Q392 366 392 373Q392 384 385 391Q378 398 367 398Q360 398 352 392Q345 385 305 345Q305 345 256 296L207 345Q167 385 160 392Q152 398 145 398Q134 398 127 391Q120 384 120 373Q120 366 126 358Q133 351 173 311Q173 311 222 262L173 213Q133 172 126 165Q120 158 120 150Q120 133 136 127Z"/></symbol>
+<symbol id="i-flash" viewBox="0 0 512 512"><path d="M309 24Q309 24 309 24Q318 20 326 25Q335 30 335 40Q335 42 322 115Q310 188 308 196Q308 196 307 198H364H421L424 200Q428 202 430 206Q432 210 432 215Q431 220 429 223Q427 226 317 362Q207 497 204 499Q197 504 189 501Q177 497 177 484Q177 482 190 410Q202 339 204 328Q204 328 205 326H149Q93 326 89 324Q83 322 81 316Q79 309 81 304Q83 301 194 164Q305 26 309 24Z"/></symbol>
+<symbol id="i-people" viewBox="0 0 512 512"><path d="M324 87Q326 86 339 87Q359 87 375 95Q407 112 416 147Q421 170 414 196Q407 221 390 238Q366 262 336 262Q306 262 283 239Q266 222 259 200Q249 168 259 139Q274 95 324 87ZM141 118Q158 117 172 123Q204 134 214 168Q219 187 214 208Q204 244 174 259Q161 266 147 266Q127 266 110 254Q84 233 79 200Q74 166 94 142Q112 121 141 118ZM125 286Q132 285 148 285Q165 285 172 286Q189 288 204 294Q219 299 221 303Q224 310 212 319Q176 347 162 394Q162 395 161 397Q160 404 154 405Q148 406 114 406Q103 406 96 406Q35 406 31 404Q16 397 16 380Q16 360 35 335Q66 294 125 286ZM312 295Q312 295 312 295Q319 295 340 295Q361 295 371 297Q413 304 443 326Q460 338 473 355Q485 371 492 391Q495 401 495 409Q495 417 493 422Q489 431 480 435Q480 435 476 437L337 438Q199 438 194 436Q184 432 179 422Q176 416 176 409Q176 402 180 392Q189 364 209 344Q227 325 253 312Q280 299 312 295Z"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 512 512"><path d="M169 55Q174 54 259 54H344L350 56Q363 60 371 70Q384 84 384 107V118H413Q437 118 445 120Q453 121 462 126Q485 138 493 163L495 169L496 200V230H256H16V200L17 169L19 163Q27 138 50 126Q59 121 67 120Q75 118 99 118H128V107Q128 84 140 70Q152 57 169 55ZM256 86Q188 86 178 86Q169 87 165 91Q160 95 160 108V118H256H352L351 107Q351 96 348 93Q346 90 343 88Q340 86 256 86ZM16 340V262H95Q174 262 175 263Q176 264 176 270Q178 287 192 292Q196 294 256 294Q316 294 320 292Q334 287 336 270Q336 264 337 263Q338 262 417 262Q417 262 496 262V340L495 419L493 425Q482 458 448 468Q448 468 442 470H256H70L64 468Q30 458 19 425Q19 425 17 419Z"/></symbol>
+<symbol id="i-arrow-undo" viewBox="0 0 512 512"><path d="M232 80Q232 80 232 80Q235 78 240 78Q246 79 250 81Q254 85 255 91Q256 97 256 132Q256 167 256 171Q257 175 263 175Q275 175 295 179Q410 200 447 312Q462 355 464 415Q465 436 459 441Q448 452 437 441Q434 438 425 427Q397 393 367 376Q337 359 294 353Q280 352 268 351Q268 351 256 350V392Q256 425 256 432Q255 438 251 441Q242 450 231 443Q229 442 140 356Q50 271 48 266Q47 262 48 258Q50 253 140 168Q229 82 232 80Z"/></symbol>
+<symbol id="i-rocket-outline" viewBox="0 0 512 512"><path d="M418 39Q425 39 440 39Q466 39 473 47Q477 52 478 62Q482 79 479 102Q473 149 448 202Q424 256 391 296Q369 323 343 343L337 348V361Q336 381 331 397Q316 443 266 468Q230 486 205 486Q196 486 189 480Q182 473 181 463Q181 460 185 427L188 394H186Q177 392 172 388Q166 384 150 368Q134 352 130 346Q126 341 125 334L124 329L120 330Q117 330 87 334Q53 337 45 334Q38 330 34 321Q30 312 38 284Q50 241 76 215Q110 181 164 181H170L176 173Q210 131 261 99Q342 49 418 39ZM447 72Q446 71 438 70Q388 69 313 107Q237 145 195 200Q189 208 186 211L183 213L163 214Q140 214 128 218Q89 232 72 283Q65 302 66 303Q66 304 100 300Q135 296 140 296Q144 296 148 299Q154 303 155 318L156 329L173 345L189 362L200 363Q213 364 218 368Q222 373 222 379Q222 383 218 418Q214 452 214 452Q216 454 238 445Q293 425 303 379Q304 373 305 354Q305 337 306 334Q308 330 318 323Q350 298 375 265Q431 190 445 108Q447 99 448 86Q448 73 447 72ZM381 163Q388 177 387 192Q386 212 374 227Q354 250 325 248Q303 246 288 231Q270 212 271 187Q272 164 287 149Q302 134 321 132Q340 129 356 138Q373 147 381 163ZM341 166Q337 164 330 163Q317 163 309 172Q303 179 303 189Q303 201 312 209Q319 216 330 216Q342 215 348 208Q355 200 355 189Q355 173 341 166ZM99 344Q99 344 99 344Q118 339 124 351Q127 357 124 364Q121 372 114 373Q100 376 94 382Q89 389 85 407Q80 435 81 437Q82 437 96 435Q110 433 117 431Q125 429 130 426Q141 421 145 404Q146 398 153 394Q160 391 167 394Q181 401 173 423Q162 453 123 463Q108 466 86 468Q65 471 60 469Q51 467 49 458Q47 453 50 430Q52 407 56 393Q63 366 77 355Q87 347 99 344Z"/></symbol>
+<symbol id="i-options-outline" viewBox="0 0 512 512"><path d="M324 88Q339 84 353 89Q371 96 379 113L382 118H415Q448 118 452 119Q461 121 464 130Q466 139 459 145Q456 148 452 149Q449 150 415 150H381L380 153Q376 163 366 171Q342 191 314 177Q300 170 293 156L291 150H177Q63 150 60 149Q56 148 53 145Q46 139 48 130Q51 121 60 119Q64 118 177 118H291L293 112Q300 99 314 92Q319 89 324 88ZM344 121Q338 117 334 118Q333 118 331 119Q327 120 324 124Q320 129 320 134Q320 141 326 146Q331 151 338 150Q349 148 352 137Q354 126 344 121ZM166 215Q183 212 198 220Q212 227 219 240L221 246H335Q448 246 452 247Q461 249 464 258Q466 267 459 273Q456 276 452 277Q449 278 335 278H221L219 284Q216 289 210 295Q196 310 177 310Q159 310 146 299Q136 291 132 281L131 278H97Q63 278 60 277Q56 276 53 273Q46 267 48 258Q51 249 60 247Q64 246 97 246H130L132 242Q142 220 166 215ZM183 248Q170 241 163 254Q158 261 162 269Q165 277 174 278Q183 279 188 272Q194 264 191 256Q188 250 183 248ZM324 344Q339 340 353 345Q371 352 379 369L382 374H415Q448 374 452 375Q461 377 464 386Q466 395 459 401Q456 404 452 405Q449 406 415 406H381L380 409Q376 419 366 427Q342 447 314 433Q300 426 293 412L291 406H177Q63 406 60 405Q56 404 53 401Q46 395 48 386Q51 377 60 375Q64 374 177 374H291L293 368Q300 355 314 348Q319 345 324 344ZM344 377Q344 377 344 377Q338 373 334 374Q333 374 331 375Q327 376 324 380Q320 385 320 390Q320 397 326 402Q331 407 338 406Q349 404 352 393Q354 382 344 377Z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 512 512"><path d="M201 40Q212 34 242 44Q286 58 326 99Q396 168 412 273Q420 323 413 357Q401 416 353 453Q296 497 225 483Q172 472 136 432Q101 391 97 338Q94 311 104 282Q113 255 145 205Q158 185 165 174Q203 112 194 64Q191 52 194 47Q196 42 201 40ZM251 274Q251 274 251 274Q245 270 241 274Q239 276 236 285Q233 294 225 312Q208 349 208 374Q208 409 225 425Q237 438 256 438Q291 438 301 400Q303 391 303 376Q303 361 301 352Q295 328 280 305Q265 283 251 274Z"/></symbol>
+<symbol id="i-heart-outline" viewBox="0 0 512 512"><path d="M146 71Q162 69 178 72Q192 74 206 81Q226 90 244 108L256 120L268 108Q286 90 305 81Q327 71 353 71Q379 71 401 82Q418 90 431 103Q454 127 462 162Q464 170 464 186Q464 219 454 249Q429 324 346 395Q293 439 269 451Q264 454 256 454Q248 454 243 451Q238 448 226 440Q141 380 100 326Q58 272 49 210Q48 202 48 186Q48 170 50 162Q59 121 90 95Q115 74 146 71ZM173 103Q173 103 173 103Q169 103 160 102Q150 102 147 103Q118 108 100 130Q86 146 82 168Q80 176 80 190Q81 205 82 213Q90 259 120 300Q150 342 208 387Q228 403 249 417Q249 417 256 422L263 417Q341 364 382 314Q416 271 427 227Q435 192 430 168Q426 147 413 131Q398 112 374 105Q358 100 340 103Q298 110 270 158Q265 166 256 166Q247 166 242 158Q214 111 173 103Z"/></symbol>
+<symbol id="i-play-circle-outline" viewBox="0 0 512 512"><path d="M241 55Q256 54 269 55Q351 60 407 119Q452 167 462 234Q464 244 464 262Q464 280 462 290Q454 345 421 388Q405 411 382 427Q339 460 284 468Q274 470 256 470Q238 470 228 468Q173 460 130 427Q107 411 91 388Q58 345 50 290Q48 280 48 262Q48 244 50 234Q58 180 91 136Q107 114 130 97Q181 59 241 55ZM284 88Q278 87 262 86Q245 86 240 87Q212 90 193 98Q149 115 120 151Q90 187 82 235Q81 244 81 262Q81 280 82 289Q89 332 114 366Q139 400 178 420Q214 438 256 438Q298 438 334 420Q372 400 397 366Q422 333 430 290Q431 281 431 262Q431 244 430 235Q420 175 378 135Q338 98 284 88ZM207 183Q207 183 207 183Q210 181 214 182Q217 184 274 218Q331 253 333 255Q336 258 336 262Q336 266 333 269Q330 272 274 306Q218 340 214 341Q210 343 207 341Q204 339 202 336Q200 334 200 262Q200 190 202 188Q204 185 207 183Z"/></symbol>
+<symbol id="i-bulb-outline" viewBox="0 0 512 512"><path d="M242 23Q246 22 257 22Q268 22 274 23Q330 29 370 69Q393 93 406 125Q419 160 415 201Q411 242 391 273Q382 287 358 310Q331 337 324 352L320 359V377V396L317 399Q311 407 303 406Q295 405 290 398L288 394V375Q288 357 290 350Q299 322 338 285Q350 274 355 267Q378 239 382 204Q389 151 362 111Q328 59 265 55Q226 52 192 71Q159 90 141 126Q127 155 128 190Q130 226 148 254Q155 266 179 290Q211 321 219 341Q224 354 224 376V394L222 398Q217 406 209 406Q201 406 195 399L192 396V377V359L188 351Q180 337 154 310Q133 290 129 284Q92 234 96 170Q100 123 128 86Q157 48 201 32Q217 26 233 24Q240 23 242 23ZM211 232Q214 230 218 230Q223 230 230 234Q237 239 244 242Q250 245 256 245Q262 245 268 242Q275 239 282 234Q289 230 293 230Q301 230 305 235Q310 239 310 246Q309 254 303 259Q292 268 279 273L272 275V333Q272 391 271 394Q270 401 264 404Q258 407 252 405Q243 403 241 395Q240 391 240 333V275L233 273Q220 268 209 259Q201 253 202 244Q203 235 211 232ZM201 424Q204 422 256 422Q308 422 311 424Q316 427 319 432Q321 438 319 444Q316 451 309 453Q307 454 256 454Q205 454 203 453Q196 451 193 444Q191 438 194 431Q196 426 201 424ZM217 472Q217 472 217 472Q220 470 256 470Q292 470 295 472Q304 476 304 486Q304 496 295 500Q292 502 256 502Q225 502 220 501Q215 500 211 495Q209 492 209 486Q209 480 211 477Q213 474 217 472Z"/></symbol>
+<symbol id="i-chevron-up" viewBox="0 0 512 512"><path d="M246 169Q246 169 246 169Q250 166 256 166Q264 166 274 174Q284 183 345 245Q405 305 414 315Q423 325 424 332Q425 341 419 348Q413 356 404 357Q396 359 389 355Q386 354 321 289Q321 289 256 224L191 289Q126 354 123 355Q116 359 108 357Q99 356 93 348Q87 341 88 332Q89 325 98 315Q107 305 167 245Q241 171 246 169Z"/></symbol>
+<symbol id="i-location" viewBox="0 0 512 512"><path d="M232 40Q241 39 256 39Q270 39 279 40Q352 50 392 111Q424 159 413 218Q399 300 315 425Q285 471 277 478Q268 486 256 486Q244 486 236 478Q224 468 186 408Q102 278 96 201Q92 142 132 96Q171 49 232 40ZM272 136Q259 132 245 135Q213 141 198 171Q192 184 192 198Q192 212 198 225Q209 249 233 258Q257 267 281 257Q298 250 309 234Q320 217 320 198Q320 168 296 148Q285 140 272 136ZM245 168Q245 168 245 168Q258 163 270 169Q285 176 288 192Q290 209 278 220Q265 234 246 228Q228 222 224 203Q223 192 229 182Q235 172 245 168Z"/></symbol>
+<symbol id="i-shield-checkmark" viewBox="0 0 512 512"><path d="M239 44Q252 38 256 38Q261 39 279 47Q361 83 451 100Q468 103 471 105Q477 108 479 116Q483 141 477 194Q464 306 393 388Q373 412 351 429Q314 460 275 479Q259 487 252 485Q239 483 206 462Q135 418 92 352Q67 314 53 273Q38 232 34 184Q32 172 32 146Q32 121 33 116Q35 108 41 105Q44 103 61 100Q154 82 239 44ZM343 168Q343 168 343 168Q341 166 336 166Q331 167 329 168Q326 169 275 228Q275 228 224 287L205 268Q183 246 176 246Q170 246 165 250Q161 253 160 260Q160 266 163 270Q165 274 190 298Q209 317 215 322Q221 326 225 326Q231 326 239 318Q247 309 292 257Q349 192 350 189Q351 187 352 182Q352 178 351 176Q348 170 343 168Z"/></symbol>
+<symbol id="i-chatbubbles" viewBox="0 0 512 512"><path d="M268 39Q273 39 294 39Q314 39 324 41Q385 52 428 95Q480 147 480 220Q480 250 471 277Q463 300 451 318L447 324L455 354Q462 379 463 386Q464 392 461 398Q455 411 440 411Q435 411 404 400Q373 389 371 388Q369 388 359 392Q308 409 270 405Q221 401 181 374Q141 346 119 303Q101 264 101 222Q101 180 119 143Q139 101 179 73Q219 45 268 39ZM64 223Q64 223 64 223Q73 220 80 227Q84 231 86 246Q90 278 104 308Q119 339 143 363Q186 405 246 418Q257 420 281 422Q295 424 299 431Q305 440 297 448Q293 453 277 460Q243 474 209 475Q179 476 148 466Q139 463 137 463Q135 463 106 475Q82 484 76 486Q69 487 62 484Q57 481 52 475Q48 469 48 463Q48 461 54 432Q59 402 58 400Q58 398 54 390Q17 326 41 257Q46 242 52 234Q58 225 64 223Z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 512 512"><path d="M163 42Q163 42 163 42Q176 36 183 40Q188 43 191 48Q193 54 188 66Q169 117 179 175Q189 234 229 278Q269 321 327 336Q351 342 378 342Q418 342 448 331Q463 325 468 326Q474 328 478 334Q481 339 480 344Q478 356 460 382Q449 400 434 415Q371 480 278 486Q229 489 184 472Q138 454 103 420Q50 369 36 298Q18 203 71 122Q107 69 163 42Z"/></symbol>
+<symbol id="i-logo-facebook" viewBox="0 0 512 512"><path d="M238 40Q238 40 238 40Q329 33 398 90Q468 148 479 239Q483 277 474 316Q458 380 411 425Q364 470 300 483Q292 485 292 485Q291 485 291 407Q291 407 291 329H317Q343 329 343 328Q343 327 348 296Q348 296 353 264H322H291V237Q291 215 292 209Q294 203 299 197Q309 186 343 186Q343 186 356 186V159V131H354Q342 128 314 127Q288 127 273 132Q238 144 226 179Q222 193 221 231Q221 231 221 264H192H164V296V328H193L221 329V407Q221 485 220 485Q220 485 210 483Q160 472 118 440Q95 422 77 398Q32 338 32 265Q32 233 40 205Q58 137 112 92Q167 46 238 40Z"/></symbol>
+<symbol id="i-logo-instagram" viewBox="0 0 512 512"><path d="M146 39Q149 39 259 39H369L378 41Q416 51 443 78Q475 111 480 159Q480 169 480 262Q480 355 480 365Q477 391 466 413Q453 440 429 458Q405 477 375 483Q360 486 256 486Q152 486 137 483Q113 479 94 466Q72 453 59 434Q36 404 32 365Q32 355 32 262Q32 169 32 159Q34 142 39 127Q49 98 71 76Q103 45 146 39ZM358 76Q351 75 256 75Q160 75 153 76Q120 79 97 102Q74 126 70 160Q69 168 69 262Q69 356 70 364Q73 392 90 414Q107 435 133 444Q144 447 156 448Q169 448 250 449Q351 449 359 448Q410 442 433 396Q440 381 442 364Q443 356 443 262Q443 168 442 160Q440 143 433 128Q419 98 388 84Q375 78 358 76ZM389 115Q398 119 403 129Q405 134 405 141Q405 148 403 152Q393 173 371 168Q354 164 350 147Q347 133 357 122Q362 116 371 114Q380 111 389 115ZM239 151Q245 150 258 150Q272 151 279 152Q311 159 334 182Q357 205 365 237Q367 245 367 262Q367 279 365 287Q357 319 335 341Q313 363 281 371Q273 373 256 373Q239 373 230 371Q199 363 177 341Q155 319 147 288Q145 279 145 262Q145 245 147 235Q161 184 207 162Q223 154 239 151ZM271 189Q271 189 271 189Q266 188 256 188Q246 188 241 189Q212 195 196 218Q187 230 184 243Q179 259 183 276Q187 294 198 309Q210 324 226 330Q240 336 256 336Q287 336 309 314Q330 293 330 262Q330 253 329 247Q324 225 308 210Q293 194 271 189Z"/></symbol>
+<symbol id="i-logo-tiktok" viewBox="0 0 512 512"><path d="M268 184Q268 184 268 184V22H309H350V27Q350 41 355 57Q369 103 413 125Q438 137 459 137Q459 137 464 137V178V219H458Q426 216 407 210Q380 202 359 188Q359 188 350 183V276L349 369L347 379Q331 455 263 487Q231 503 194 502Q145 500 109 472Q55 431 48 362Q45 332 57 299Q69 265 97 239Q125 213 160 204Q187 197 212 199Q212 199 219 200V242Q219 283 218 283Q218 283 212 282Q191 278 171 286Q149 295 138 315Q130 330 129 347Q128 379 150 400Q171 422 202 420Q232 419 251 396Q265 379 267 355Q268 345 268 184Z"/></symbol>
+<symbol id="i-logo-x" viewBox="0 0 512 512"><path d="M37 46 32 38H99L166 39L223 120Q280 202 280 202Q281 202 353 120L425 38H445H465L459 45Q454 51 378 137Q304 222 301 225L299 228L389 356Q479 485 480 486Q480 486 413 486H347L286 399Q225 312 224 312Q224 312 148 399L71 486H52Q46 486 42 486Q38 486 35 486Q32 486 33 486Q33 485 120 386Q206 288 206 287Q206 286 124 169Q43 53 37 46ZM284 260Q284 260 284 260L147 67H116Q107 67 102 68Q96 68 92 68Q89 68 88 68Q87 68 87 68Q87 69 226 264Q226 264 365 458H396H426L424 456Q421 452 284 260Z"/></symbol>
+<symbol id="i-logo-apple" viewBox="0 0 512 512"><path d="M326 41Q334 39 337 38H340L341 44Q343 65 332 89Q321 113 300 128Q279 144 256 146H249V142Q248 133 250 122Q255 93 276 70Q297 48 326 41ZM161 145Q161 145 161 145Q168 143 181 144Q198 144 226 154Q251 162 264 162Q276 162 299 154Q313 149 322 146Q331 144 348 144Q365 144 371 146Q393 152 412 166Q416 169 425 178Q434 187 434 188Q434 188 427 193Q390 218 385 263Q382 292 395 319Q410 350 441 364Q441 364 448 367L445 374Q432 402 413 430Q377 482 346 485Q330 487 307 477Q281 465 255 468Q240 469 220 477Q200 486 188 486Q155 486 122 442Q85 393 71 336Q53 260 79 209Q91 185 114 167Q137 149 161 145Z"/></symbol>
+<symbol id="i-logo-google-playstore" viewBox="0 0 512 512"><path d="M87 38Q88 38 216 108Q343 178 344 180Q345 180 344 182Q342 183 338 186Q335 190 330 196Q324 201 315 209L285 238L184 141Q83 44 83 42Q83 40 84 39Q85 38 87 38ZM48 262Q48 64 49 62Q50 61 52 61Q54 61 156 161Q259 261 259 262Q259 263 156 363Q54 463 52 463Q50 463 49 462Q48 460 48 262ZM456 242Q464 250 464 262Q464 274 456 282Q451 286 415 306Q379 326 378 326Q378 326 344 294Q311 263 311 262Q311 261 344 230Q377 198 378 198Q380 199 416 218Q451 238 456 242ZM184 383Q184 383 184 383L285 286L315 315Q345 343 345 344Q346 346 95 482Q87 486 85 485Q83 484 83 482Q83 480 100 464Q117 447 184 383Z"/></symbol></svg>
+
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
@@ -698,11 +702,11 @@
 
         <div class="store-buttons">
           <a class="store-btn" href="https://apps.apple.com/us/app/id6779308757" target="_blank" rel="noopener">
-            <img src="https://cdn.simpleicons.org/appstore/ffffff" alt="" aria-hidden="true" />
+            <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-logo-apple"/></svg>
             Download for iPhone
           </a>
           <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.mabulayla.offunit" target="_blank" rel="noopener">
-            <img src="https://cdn.simpleicons.org/googleplay/ffffff" alt="" aria-hidden="true" />
+            <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-logo-google-playstore"/></svg>
             Get it on Google Play
           </a>
         </div>
@@ -718,23 +722,12 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
             Night shift friendly
           </span>
-          <!-- A raw iPhone recording, so it gets an iPhone bezel. Without one
-               it reads as a floating screenshot rather than a phone. -->
-          <div class="hero-device">
-            <div class="hero-device-screen">
-              <video
-                id="hero-video"
-                poster="./hero-page-poster.jpg"
-                autoplay muted playsinline preload="auto"
-                aria-label="Swiping in OFFUNIT: Sarah, a Verified RN in the ICU, then Joey, a Verified RN in Med-Surg. Joey pages back and it's a match.">
-                <!-- mp4 first on purpose. Safari commits to the first source whose
-                     type it thinks it can play and never falls back to a later one,
-                     and its WebM support is partial. -->
-                <source src="./hero-page.mp4" type="video/mp4" />
-                <source src="./hero-page.webm" type="video/webm" />
-              </video>
-            </div>
-          </div>
+          <!-- Not a video: the app's deck drawn in HTML (demo.js), so it is
+               always sharp, always current, and visitors can swipe it. -->
+          <div class="hero-device"><div class="hero-device-screen">
+            <div class="app" id="hero-app" role="group" aria-label="A live demo of the OFFUNIT deck. Swipe, or use the Pass, Spark and Page buttons."></div>
+          </div></div>
+          <p class="hero-try">Go ahead, swipe.</p>
         </div>
       </div>
 
@@ -742,32 +735,21 @@
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="features-section" id="features-section">
+<!-- ONE APP, FOUR WAYS IN: the phone stays, its screen follows the words -->
+<section class="story" id="features-section" data-mode="Dating">
   <div class="container">
-    <p class="section-eyebrow">Four Ways to Connect</p>
-    <p class="section-heading">Everything the 12-hour life demands.</p>
-    <div class="features-grid">
-      <div class="feature-card reveal reveal-stagger">
-        <span class="feature-icon feature-icon--feed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.2 8.6v6.8l5.6-3.4z"/></svg></span>
-        <p class="feature-title">OffFeed</p>
-        <p class="feature-desc">Your shift-life feed. Memes, wins and real talk, under your name or anonymously. No patients, no managers.</p>
+    <h2 class="section-heading">Everything the 12-hour life demands.</h2>
+    <div class="story-grid">
+      <div class="story-steps">
+        <article class="step" data-step="Dating"><h3>Dating</h3><p>Find someone who won't guilt-trip you for sleeping until 3 PM after a night shift.</p><div class="step-phone" aria-hidden="true"></div></article>
+        <article class="step" data-step="Friends"><h3>Friends</h3><p>New city, new contract? Find your people nearby before your first shift even starts.</p><div class="step-phone" aria-hidden="true"></div></article>
+        <article class="step" data-step="Networking"><h3>Networking</h3><p>Show your certs, share your specialty, find mentors who've been in the trenches.</p><div class="step-phone" aria-hidden="true"></div></article>
+        <article class="step" data-step="OffFeed"><h3>OffFeed</h3><p>Your shift-life feed. Memes, wins and real talk, under your name or anonymously. No patients, no managers.</p><div class="step-phone" aria-hidden="true"></div></article>
       </div>
-      <div class="feature-card reveal reveal-stagger">
-        <span class="feature-icon feature-icon--dating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></span>
-        <p class="feature-title">Dating</p>
-        <p class="feature-desc">Find someone who won't guilt-trip you for sleeping until 3 PM after a night shift.</p>
-      </div>
-      <div class="feature-card reveal reveal-stagger">
-        <span class="feature-icon feature-icon--friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M15.8 14.3a4.6 4.6 0 0 1 5.2 4.6"/></svg></span>
-        <p class="feature-title">Friends</p>
-        <p class="feature-desc">New city, new contract? Find your people nearby before your first shift even starts.</p>
-      </div>
-      <div class="feature-card reveal reveal-stagger">
-        <span class="feature-icon feature-icon--networking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a1.8 1.8 0 0 1 1.8-1.8h2.4A1.8 1.8 0 0 1 15 6v1.5"/><path d="M3 12.8h18"/></svg></span>
-        <p class="feature-title">Networking</p>
-        <p class="feature-desc">Show your certs, share your specialty, find mentors who've been in the trenches.</p>
-      </div>
+      <div class="story-stage" aria-hidden="true"><div class="hero-device"><div class="hero-device-screen">
+        <div class="app" id="story-app"></div>
+        <img class="story-feed" src="./screens/app-offfeed.webp" width="640" height="1391" loading="lazy" alt="" />
+      </div></div></div>
     </div>
   </div>
 </section>
@@ -775,7 +757,7 @@
 <!-- MOCKUP SHOWCASE -->
 <section class="showcase-section" id="showcase-section">
   <div class="container">
-    <p class="section-eyebrow">See It in Action</p>
+    <h2 class="section-heading">See it in action.</h2>
 
     <!-- The full store shots, not the cropped ones used elsewhere. Each carries
          its own headline, device and backdrop, which is exactly what the
@@ -784,15 +766,16 @@
     <div class="shots" id="shots">
       <div class="shots-track" id="shots-track"
            role="group" aria-roledescription="carousel" aria-label="OFFUNIT app screens">
-        <div class="shot"><img src="./shot-1-gets.jpg" width="680" height="1474" alt="Finally, someone who gets your schedule. Joey Corallo, a Verified RN in Phoenix, on a Dating card with Pass, Spark and Page." /></div>
-        <div class="shot"><img src="./shot-8-job.jpg" width="680" height="1474" loading="lazy" alt="Medics and firefighters too. The job picker: Nursing, Healthcare and First responders, with Paramedic and Flight selected." /></div>
-        <div class="shot"><img src="./shot-9-paramedic.jpg" width="680" height="1474" loading="lazy" alt="Paramedics, firefighters, nurses. Everyone here works the shifts you do. Brianna Ortiz, a 911 Paramedic in Grove City, Ohio, on a Dating card." /></div>
-        <div class="shot"><img src="./shot-2-pageback.jpg" width="680" height="1474" loading="lazy" alt="When they page you back. Page answered: Joey and his match paged each other, with a Message button." /></div>
-        <div class="shot"><img src="./shot-3-person.jpg" width="680" height="1474" loading="lazy" alt="Meet the person, not just the photos. A profile showing an icebreaker answer, their best OffFeed posts and earned badges." /></div>
-        <div class="shot"><img src="./shot-4-people.jpg" width="680" height="1474" loading="lazy" alt="Find your people. The OffFeed, a feed made for shift life, with a Spark button on a post." /></div>
-        <div class="shot"><img src="./shot-5-chats.jpg" width="680" height="1474" loading="lazy" alt="Chats that actually get going. A This or That game inside a chat, three for three." /></div>
-        <div class="shot"><img src="./shot-6-modes.jpg" width="680" height="1474" loading="lazy" alt="One profile, three modes. Sarah Jenkins, a Verified RN, in Friends mode." /></div>
-        <div class="shot"><img src="./shot-7-trivia.jpg" width="680" height="1474" loading="lazy" alt="Prove you still remember. Head-to-head nursing trivia with your matches." /></div>
+        <div class="shot"><img src="./screens/shot-01.webp" width="680" height="1474" loading="lazy" alt="Finally, someone who gets your schedule. Joey Corallo, a Verified RN in Phoenix, on a Dating card." /></div>
+        <div class="shot"><img src="./screens/shot-08.webp" width="680" height="1474" loading="lazy" alt="Medics and firefighters too. The job picker, with Paramedic and Flight selected." /></div>
+        <div class="shot"><img src="./screens/shot-09.webp" width="680" height="1474" loading="lazy" alt="Paramedics, firefighters, nurses. Brianna Ortiz, a 911 paramedic in Grove City, Ohio, on a Dating card." /></div>
+        <div class="shot"><img src="./screens/shot-02.webp" width="680" height="1474" loading="lazy" alt="When they page you back. Page answered: two members paged each other, with a Message button." /></div>
+        <div class="shot"><img src="./screens/shot-10.webp" width="680" height="1474" loading="lazy" alt="When a swipe isn't enough. Sending Brianna a Spark with a note." /></div>
+        <div class="shot"><img src="./screens/shot-05.webp" width="680" height="1474" loading="lazy" alt="Chats that actually get going. A This or That game inside a chat, with voice and video call buttons." /></div>
+        <div class="shot"><img src="./screens/shot-03.webp" width="680" height="1474" loading="lazy" alt="Meet the person, not just the photos. A profile with an icebreaker answer, OffFeed posts and earned badges." /></div>
+        <div class="shot"><img src="./screens/shot-04.webp" width="680" height="1474" loading="lazy" alt="Find your people. The OffFeed, a feed made for shift life." /></div>
+        <div class="shot"><img src="./screens/shot-06.webp" width="680" height="1474" loading="lazy" alt="One profile, three modes. Sarah Jenkins, a Verified RN, in Friends mode." /></div>
+        <div class="shot"><img src="./screens/shot-07.webp" width="680" height="1474" loading="lazy" alt="Prove you still remember. Head-to-head nursing trivia with your matches." /></div>
       </div>
 
       <div class="shots-controls">
@@ -815,11 +798,11 @@
     <p>Free to download. Built for shift life.</p>
     <div class="store-buttons">
       <a class="store-btn" href="https://apps.apple.com/us/app/id6779308757" target="_blank" rel="noopener">
-        <img src="https://cdn.simpleicons.org/appstore/5858C8" alt="" aria-hidden="true" />
+        <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-logo-apple"/></svg>
         Download for iPhone
       </a>
       <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.mabulayla.offunit" target="_blank" rel="noopener">
-        <img src="https://cdn.simpleicons.org/googleplay/5858C8" alt="" aria-hidden="true" />
+        <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-logo-google-playstore"/></svg>
         Get it on Google Play
       </a>
     </div>
@@ -829,10 +812,10 @@
 <footer>
   <div class="container">
     <div class="footer-socials">
-      <a href="https://www.facebook.com/profile.php?id=61560755753752" class="fb" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://www.instagram.com/offunitapp/" class="ig" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://www.tiktok.com/@offunitapp" class="tt" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-      <a href="https://x.com/offunitapp" class="x" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61560755753752" class="fb" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-logo-facebook"/></svg></a>
+      <a href="https://www.instagram.com/offunitapp/" class="ig" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-logo-instagram"/></svg></a>
+      <a href="https://www.tiktok.com/@offunitapp" class="tt" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-logo-tiktok"/></svg></a>
+      <a href="https://x.com/offunitapp" class="x" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#i-logo-x"/></svg></a>
     </div>
     <p class="footer-text">
       &copy; 2026 OFFUNIT™ &middot; Built for Every Nurse. Every Shift.
@@ -1017,56 +1000,37 @@
   });
 })();
 
-/* Hero clip: autoplay is a motion effect like any other. Under
-   prefers-reduced-motion the poster frame stands in for it. */
-(function () {
-  const video = document.getElementById('hero-video');
-  if (!video) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let holdTimer = null;
-
-  /* Looped by hand rather than with the loop attribute. The clip ends on the
-     second nurse held still, and snapping straight back to the first read as
-     a glitch — the eye reads the cut as the app doing something. Holding the
-     last frame turns it into a deliberate beat. */
-  const HOLD_MS = 1400;
-  video.addEventListener('ended', () => {
-    clearTimeout(holdTimer);
-    holdTimer = setTimeout(() => {
-      if (reduceMotion.matches) return;
-      video.currentTime = 0;
-      video.play().catch(() => {});
-    }, HOLD_MS);
-  });
-
-  const apply = () => {
-    if (reduceMotion.matches) {
-      clearTimeout(holdTimer);
-      video.pause();
-      video.removeAttribute('autoplay');
-    } else {
-      video.play().catch(() => {});
-    }
+</script>
+<script>
+  window.OFFUNIT_PHOTOS = {
+    sarah: './screens/photo-sarah.webp',
+    joey: './screens/photo-joey.webp',
+    brianna: './screens/photo-brianna.webp',
+    briannaCar: './screens/photo-briannacar.webp'
   };
-  apply();
-  reduceMotion.addEventListener('change', apply);
-
-  /* That first play() lands before any data has arrived on a slow connection,
-     and Safari rejects it silently — with nothing to retry, the clip then sits
-     behind a play button for the rest of the visit. canplay is the earliest
-     moment the attempt can actually succeed. (Low Power Mode rejects every
-     attempt no matter what, so the poster frame has to carry those visits.) */
-  video.addEventListener('canplay', () => {
-    if (!reduceMotion.matches && video.paused) video.play().catch(() => {});
+</script>
+<script src="./demo.js"></script>
+<script>
+/* Story: whichever step is nearest the middle of the screen owns the phone */
+(function () {
+  const story = document.querySelector('.story'), app = document.getElementById('story-app');
+  const steps = [...story.querySelectorAll('.step')];
+  // Phones get the screen inside each step instead of a pinned one
+  steps.forEach((s) => {
+    const k = s.dataset.step, box = s.querySelector('.step-phone');
+    box.innerHTML = '<div class="hero-device"><div class="hero-device-screen">' + (k === 'OffFeed' ? '<img src="./screens/app-offfeed.webp" width="640" height="1391" loading="lazy" alt="">' : '<div class="app"></div>') + '</div></div>';
+    if (k !== 'OffFeed') OFFUNIT_STILL(box.querySelector('.app'), k);
   });
-
-  // A clip cycling in a scrolled-past hero is wasted decode work.
-  new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { if (!reduceMotion.matches) video.play().catch(() => {}); }
-      else { clearTimeout(holdTimer); video.pause(); }
-    });
-  }, { threshold: 0.15 }).observe(video);
+  OFFUNIT_STILL(app, 'Dating'); steps[0].classList.add('on');
+  let shown = 'Dating';
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const k = e.target.dataset.step; if (k === story.dataset.mode) return;
+    steps.forEach((s) => s.classList.toggle('on', s === e.target));
+    story.dataset.mode = k;
+    if (k !== 'OffFeed' && k !== shown) OFFUNIT_STILL(app, shown = k);
+  }), { rootMargin: '-49% 0px -49% 0px' });
+  steps.forEach((s) => io.observe(s));
 })();
 </script>
 </body>
