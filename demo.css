@@ -45,6 +45,8 @@
 .app-chips span { display: flex; align-items: center; gap: calc(var(--u)*4); padding: calc(var(--u)*4) calc(var(--u)*12); border-radius: 99px; font-weight: 600; font-size: calc(var(--u)*12.5); letter-spacing: .02em; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
 .app-chips .ok { background: rgba(5,150,105,.6); border-color: rgba(110,231,183,.55); }
 .app-chips svg { width: calc(var(--u)*13); }
+.app-help { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: calc(var(--u)*4); margin-top: calc(var(--u)*8); padding: calc(var(--u)*4) calc(var(--u)*12); border-radius: 99px; font-weight: 600; font-size: calc(var(--u)*12.5); letter-spacing: .02em; white-space: nowrap; background: #5B5BD6; }
+.app-help svg { width: calc(var(--u)*12); }
 
 .app-dock { position: absolute; z-index: 10; left: calc(var(--u)*19); bottom: calc(var(--u)*128); display: flex; align-items: center; gap: calc(var(--u)*22); }
 .app .app-dock > * { position: relative; display: grid; place-items: center; border-radius: 50%; width: calc(var(--u)*64); height: calc(var(--u)*64); transition: transform .16s ease-out, background-color .3s, box-shadow .3s; }

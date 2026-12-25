@@ -9,21 +9,23 @@
   const sarah = { name: 'Sarah Jenkins', age: 29, at: 'Phoenix, AZ', job: 'ICU · Neuro ICU', ok: 'Verified RN', img: P.sarah };
   const joey = { name: 'Joey Corallo', age: 31, at: 'Phoenix, AZ', job: 'Med-Surg · Neurology', ok: 'Verified RN', img: P.joey };
   const bri = { name: 'Brianna Ortiz', age: 27, at: 'Grove City, OH', job: 'Paramedic · 911', img: P.brianna };
-  const briCar = { ...bri, img: P.briannaCar };
+  /* Networking cards say what the person can help with (SwipeCard NetworkLine) */
+  const briCar = { ...bri, img: P.briannaCar, help: 'Can help you with Resume & interviews' };
+  const joeyNet = { ...joey, help: 'Can help you with School & grad programs' };
 
   const MODES = {
     Dating: { icon: 'heart', me: sarah, deck: [bri, joey], kick: "IT'S A MATCH",
       line: (n) => `You and ${n} paged each other. Go say hi before the next shift starts.`, hi: 'Med-Surg, so you never sit down either?' },
     Friends: { icon: 'people', me: joey, deck: [bri, sarah], kick: 'NEW FRIEND',
       line: (n) => `You and ${n} are vibing. New work bestie unlocked.`, hi: 'Post-shift breakfast this week?' },
-    Networking: { icon: 'briefcase', me: sarah, deck: [joey, briCar], kick: 'NEW CONNECTION',
+    Networking: { icon: 'briefcase', me: sarah, deck: [joeyNet, briCar], kick: 'NEW CONNECTION',
       line: (n) => `You and ${n} want to connect. Talk shop.`, hi: 'How did you get into 911 work?' },
   };
 
   const cardHTML = (p) => `<img src="${p.img}" alt="" draggable="false"><div class="app-info">
     <div class="app-name">${p.name}<small>, ${p.age}</small></div>
     <div class="app-loc">${icon('location')}${p.at}</div>
-    <div class="app-chips"><span>${p.job}</span>${p.ok ? `<span class="ok">${icon('shield-checkmark')}${p.ok}</span>` : ''}</div></div>`;
+    <div class="app-chips"><span>${p.job}</span>${p.ok ? `<span class="ok">${icon('shield-checkmark')}${p.ok}</span>` : ''}</div>${p.help ? `<div class="app-help">${icon('swap-horizontal')}${p.help.replace('&', '&amp;')}</div>` : ''}</div>`;
 
   function shell(app, mode, live) {
     const tag = live ? 'button type="button"' : 'span', end = live ? 'button' : 'span';
