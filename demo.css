@@ -73,7 +73,7 @@
 .app-match::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 40%, transparent), transparent 70%), linear-gradient(180deg, rgba(16,12,40,.5), rgba(16,12,40,.74) 50%, rgba(16,12,40,.95)); }
 .app-match-in { position: absolute; z-index: 2; inset: 0; text-align: center; }
 .app-pair { position: absolute; left: 0; right: 0; top: calc(var(--u)*152); height: calc(var(--u)*200); }
-.app-pair img { position: absolute; top: 0; left: 50%; width: calc(var(--u)*149); height: calc(var(--u)*199); object-fit: cover; border: calc(var(--u)*3) solid #fff; border-radius: calc(var(--u)*22); box-shadow: 0 calc(var(--u)*14) calc(var(--u)*30) rgba(0,0,0,.45); }
+.app-pair img { position: absolute; top: 0; left: 50%; width: calc(var(--u)*149); height: calc(var(--u)*199); object-fit: cover; object-position: 50% 20%; border: calc(var(--u)*3) solid #fff; border-radius: calc(var(--u)*22); box-shadow: 0 calc(var(--u)*14) calc(var(--u)*30) rgba(0,0,0,.45); }
 .app-pair img:nth-child(1) { margin-left: calc(var(--u)*-136); rotate: -7deg; }
 .app-pair img:nth-child(2) { margin-left: calc(var(--u)*-13); rotate: 7deg; }
 .app-pair i { position: absolute; left: 50%; bottom: calc(var(--u)*-14); margin-left: calc(var(--u)*-27); width: calc(var(--u)*54); height: calc(var(--u)*54); border-radius: 50%; border: calc(var(--u)*3) solid #fff; background: var(--accent); display: grid; place-items: center; }
