@@ -1,0 +1,135 @@
+:root{
+  --purple:#5858C8; --purple-dim:rgba(88,88,200,.10); --bg:#EDEAFF; --text:#0F0A2E; --muted:#5A5480;
+  --border:rgba(88,88,200,.18); --ok:#0B7A56; --ok-tint:#E4F5EE; --no:#B4233A; --no-tint:#FDECEC;
+  --out:cubic-bezier(.16,1,.3,1); --serif:'DM Serif Display',Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Instrument Sans',sans-serif;color:var(--text);min-height:100dvh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(ellipse 70% 60% at 80% 22%,rgba(88,88,200,.16),transparent 65%),radial-gradient(ellipse 60% 50% at 0% 92%,rgba(0,153,168,.09),transparent 60%),var(--bg)}
+::selection{background:#D9D7FF}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+svg{display:block;fill:currentColor}
+
+.nav{background:rgba(255,255,255,.94);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;letter-spacing:.2em;color:var(--purple);text-decoration:none}
+.brand img{width:32px;height:auto;filter:drop-shadow(0 1px 2px rgba(16,12,36,.18))}
+.leave{display:none;min-height:44px;margin:-6px -10px -6px 0;padding:0 10px;font-weight:600;font-size:.92rem;color:var(--muted)}
+[data-stage=round] .leave{display:block}
+
+main{flex:1;display:flex}
+.stage{display:none;width:100%}
+[data-stage=start] #start,[data-stage=invite] #invite,[data-stage=round] #round,[data-stage=score] #score{display:block}
+
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.06}
+h1 em{color:var(--purple);font-style:italic}
+.sub{color:var(--muted);font-size:1.05rem;line-height:1.55;text-wrap:pretty;max-width:34ch;margin-top:14px}
+.fine{color:var(--muted);font-size:.82rem;line-height:1.5}
+
+/* start: a board of badges. Picking one is the start button. */
+#start .wrap{padding-top:34px;padding-bottom:36px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 24px}
+.pick{position:relative;min-height:92px;padding:30px 12px 14px;background:#fff;border-radius:16px;text-align:center;text-wrap:balance;font-weight:600;font-size:1rem;line-height:1.25;display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(88,88,200,.13);transition:transform .16s var(--out),box-shadow .2s var(--out)}
+.pick::before,.id::before{content:'';position:absolute;top:11px;left:50%;width:34px;height:8px;margin-left:-17px;border-radius:9px;background:#D8D3FA;box-shadow:inset 0 1px 2px rgba(15,10,46,.22)}
+.pick:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.pick:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(88,88,200,.22)}}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:100px;font-weight:600;font-size:1.05rem;background:var(--purple);color:#fff;box-shadow:0 10px 24px rgba(88,88,200,.32);transition:transform .16s var(--out),box-shadow .2s;text-decoration:none}
+.btn:active,.store:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px}
+.link{min-height:48px;padding:0 12px;font-weight:600;color:var(--purple);text-decoration:underline;text-decoration-color:rgba(88,88,200,.35);text-underline-offset:4px}
+
+/* round */
+#round .wrap{max-width:560px;padding-top:18px;padding-bottom:124px}
+.marks{display:flex;gap:6px;margin-bottom:16px}
+.marks i{flex:1;height:6px;border-radius:6px;background:#fff;transition:background-color .25s}
+.marks i.now{background:#A9A5EE}.marks i.ok{background:#18A074}.marks i.no{background:#D9566B}
+.count{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;color:var(--muted);margin-bottom:10px}
+.q{background:#fff;border-radius:20px;padding:26px 20px;text-align:center;box-shadow:0 8px 24px rgba(88,88,200,.13)}
+.q h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.01em}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;border-radius:16px;background:#fff;border:2px solid transparent;text-align:left;font-weight:500;font-size:1.02rem;line-height:1.3;box-shadow:0 3px 10px rgba(88,88,200,.08);transition:transform .14s var(--out),background-color .18s,border-color .18s,opacity .18s}
+.opt:not([aria-disabled]):active{transform:scale(.98)}
+.opt svg{width:22px;height:22px;flex:none;display:none}
+.opt.ok{background:var(--ok-tint);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.no{background:var(--no-tint);border-color:var(--no);color:var(--no);font-weight:600}
+.opt.ok .y,.opt.no .n{display:block}
+.opt.dim{opacity:.62}.opt[aria-disabled]{cursor:default}
+.fact{margin-top:14px;padding:0 4px;line-height:1.5;color:#3C366A;font-size:.98rem;text-wrap:pretty}
+.fact b{font-weight:700;color:var(--text)}
+.enter{animation:in .28s var(--out)}
+@keyframes in{from{opacity:0;transform:translateX(16px)}}
+.fact.enter{animation-name:up}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:26px 24px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#EDEAFF 34%);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .24s var(--out),visibility 0s .2s}
+.dock.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.dock .btn{width:100%;max-width:512px;margin:0 auto}
+
+/* the score comes back on the badge you grabbed */
+#score{overflow:hidden}
+#score .top{padding-top:0;padding-bottom:0}
+.hang{display:flex;flex-direction:column;align-items:center;transform-origin:50% -120px}
+.strap{width:26px;height:44px;background:linear-gradient(90deg,#4A48C0,#6A68DC 50%,#4A48C0)}
+.clip{width:16px;height:22px;margin:-2px 0 -13px;border-radius:4px 4px 8px 8px;background:linear-gradient(90deg,#B9B5D8,#F3F1FF 45%,#A9A4CE);position:relative;z-index:1;box-shadow:0 2px 4px rgba(15,10,46,.25)}
+.id{position:relative;width:min(292px,78vw);padding:34px 22px 20px;border-radius:24px;color:#fff;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse 90% 60% at 15% 0%,rgba(255,255,255,.2),transparent 60%),linear-gradient(150deg,#4a48c0 0%,#5858C8 52%,#6650b8 100%);box-shadow:0 26px 54px rgba(60,54,150,.36)}
+.id::before{background:#2F2C86;width:44px}
+.id .job{font-size:1.02rem;font-weight:600}
+.id .n{font:400 6.1rem/1 var(--serif);letter-spacing:-.03em;margin-top:4px}
+.id .n span{font-size:2.3rem;letter-spacing:0;margin-left:8px;color:#D9D7FF}
+.id .dots{display:flex;justify-content:center;gap:8px;margin:14px 0 18px}
+.id .dots svg{width:24px;height:24px;color:#7CEBC2}
+.id .dots svg.miss{color:#C3C0F5}
+.id .url{font-size:.84rem;font-weight:600;color:#E4E2FF}
+.swing{animation:swing 1.5s var(--out) both}
+@keyframes swing{0%{opacity:0;transform:translateY(-140px) rotate(-7deg)}22%{opacity:1;transform:rotate(5deg)}44%{transform:rotate(-3deg)}66%{transform:rotate(1.6deg)}84%{transform:rotate(-.6deg)}100%{transform:none}}
+.verdict{text-align:center;padding:24px 0 34px}
+.verdict h2{font-size:2.3rem;line-height:1.1}
+.verdict .sub{margin:8px auto 0}
+.verdict .btn{width:100%;max-width:380px;margin:20px auto 6px}
+.app{background:#fff;border-top:1px solid var(--border)}
+.app .wrap{padding-top:38px;padding-bottom:42px;text-align:center}
+.app h2{font-size:2rem;line-height:1.12;max-width:17ch;margin:0 auto}
+.app .sub{margin:12px auto 0;max-width:40ch}
+.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.store{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:50px;background:var(--text);color:#fff;padding:12px 22px;border-radius:100px;font-weight:600;font-size:.95rem;box-shadow:0 8px 24px rgba(15,10,46,.2);transition:transform .16s var(--out)}
+.store svg{width:19px;height:19px}
+
+#invite .wrap{padding-top:0;padding-bottom:40px;text-align:center}
+#invite .hang{margin-bottom:24px}
+#invite .id .n{font-size:4.6rem}
+#invite h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+#invite .sub{margin:12px auto 0}
+#invite .btn{width:100%;max-width:380px;margin:20px auto 6px}
+
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;max-width:calc(100vw - 32px);width:max-content;background:var(--text);color:#fff;padding:13px 20px;border-radius:16px;font-size:.92rem;font-weight:500;line-height:1.4;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .24s var(--out);z-index:5}
+.toast.on{opacity:1;transform:none}
+footer{padding:18px 0 22px;text-align:center}
+[data-stage=round] footer{display:none}
+footer a{color:inherit;margin-left:12px}
+
+@media(min-width:861px){
+  .nav .wrap{padding-top:16px;padding-bottom:16px}
+  #start .wrap{display:grid;grid-template-columns:1fr 460px;gap:28px 64px;align-items:center;padding-top:64px;padding-bottom:64px}
+  .badges{margin:0;gap:16px;grid-row:1/3;grid-column:2}
+  .pick{min-height:112px;font-size:1.06rem}
+  #start .head{align-self:end}#start .fine{align-self:start}
+  #round .wrap{padding-top:40px}
+  .q{padding:36px 32px}.q h2{font-size:1.8rem}
+  #score .wrap.top{display:grid;grid-template-columns:340px 1fr;gap:72px;max-width:900px;align-items:center;min-height:520px}
+  #scoreBadge{align-self:start}.strap{height:96px}.verdict{text-align:left;padding:40px 0}.verdict h2{font-size:3.4rem}
+  .verdict .sub{margin-left:0}.verdict .btn{margin-left:0}.verdict .link{padding-left:4px}
+}
+@media(max-height:700px) and (max-width:860px){.q{padding:18px 16px}.q h2{font-size:1.32rem}.opt{min-height:52px}.opts{gap:8px}#round .wrap{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){
+  .enter,.fact.enter,.swing{animation:fade .25s ease both}
+  @keyframes fade{from{opacity:0}}
+  .btn,.pick,.opt,.store,.dock,.toast{transition-property:opacity,background-color,border-color,visibility}
+}

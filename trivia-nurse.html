@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nurse trivia: five questions | OFFUNIT</title>
+<meta name="description" content="Five quick questions. Who gets the best score on your unit? No signup.">
+<link rel="canonical" href="https://offunit.app/trivia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OFFUNIT">
+<meta property="og:title" content="Nurse trivia: five questions">
+<meta property="og:description" content="Five quick questions. Who gets the best score on your unit? No signup.">
+<meta property="og:url" content="https://offunit.app/trivia-nurse">
+<meta property="og:image" content="https://offunit.app/trivia/link-nurse.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./trivia/trivia.css?v=1">
+</head>
+<body data-stage="invite" data-job="nurse">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ok" viewBox="0 0 512 512"><path d="M256 48C141 48 48 141 48 256s93 208 208 208 208-93 208-208S371 48 256 48zm108 130L230 338a16 16 0 0 1-24 1l-59-60a16 16 0 0 1 23-23l47 47 123-146a16 16 0 0 1 24 21z"/></symbol>
+<symbol id="no" viewBox="0 0 512 512"><path d="M256 48C141 48 48 141 48 256s93 208 208 208 208-93 208-208S371 48 256 48zm75 261a16 16 0 1 1-22 22l-53-52-53 52a16 16 0 0 1-22-22l52-53-52-53a16 16 0 0 1 22-22l53 52 53-52a16 16 0 0 1 22 22l-52 53z"/></symbol>
+<symbol id="i-share" viewBox="0 0 512 512"><path d="M336 192h40a40 40 0 0 1 40 40v192a40 40 0 0 1-40 40H136a40 40 0 0 1-40-40V232a40 40 0 0 1 40-40h40M336 128l-80-80-80 80M256 321V48" fill="none" stroke="currentColor" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="apple" viewBox="0 0 512 512"><path d="M326 41Q334 39 337 38H340L341 44Q343 65 332 89Q321 113 300 128Q279 144 256 146H249V142Q248 133 250 122Q255 93 276 70Q297 48 326 41ZM161 145Q161 145 161 145Q168 143 181 144Q198 144 226 154Q251 162 264 162Q276 162 299 154Q313 149 322 146Q331 144 348 144Q365 144 371 146Q393 152 412 166Q416 169 425 178Q434 187 434 188Q434 188 427 193Q390 218 385 263Q382 292 395 319Q410 350 441 364Q441 364 448 367L445 374Q432 402 413 430Q377 482 346 485Q330 487 307 477Q281 465 255 468Q240 469 220 477Q200 486 188 486Q155 486 122 442Q85 393 71 336Q53 260 79 209Q91 185 114 167Q137 149 161 145Z"/></symbol><symbol id="play" viewBox="0 0 512 512"><path d="M87 38Q88 38 216 108Q343 178 344 180Q345 180 344 182Q342 183 338 186Q335 190 330 196Q324 201 315 209L285 238L184 141Q83 44 83 42Q83 40 84 39Q85 38 87 38ZM48 262Q48 64 49 62Q50 61 52 61Q54 61 156 161Q259 261 259 262Q259 263 156 363Q54 463 52 463Q50 463 49 462Q48 460 48 262ZM456 242Q464 250 464 262Q464 274 456 282Q451 286 415 306Q379 326 378 326Q378 326 344 294Q311 263 311 262Q311 261 344 230Q377 198 378 198Q380 199 416 218Q451 238 456 242ZM184 383Q184 383 184 383L285 286L315 315Q345 343 345 344Q346 346 95 482Q87 486 85 485Q83 484 83 482Q83 480 100 464Q117 447 184 383Z"/></symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="./logo-mark.png" width="96" height="90" alt="">OFFUNIT™</a>
+  <button class="leave" id="leave">Leave round</button>
+</div></header>
+<noscript><p style="padding:24px">The quiz needs JavaScript. You can still <a href="./">see the app</a>.</p></noscript>
+
+<main>
+<section class="stage" id="start"><div class="wrap">
+  <div class="head">
+    <h1 tabindex="-1">Grab your badge. <em>Prove it.</em></h1>
+    <p class="sub">Five quick questions about your job. No signup, no looking it up.</p>
+  </div>
+  <div class="badges" id="badges" role="group" aria-label="Pick your job"></div>
+  <p class="fine">Just for fun. Not clinical guidance or exam prep.</p>
+</div></section>
+
+<section class="stage" id="invite"><div class="wrap">
+  <div id="inviteBadge"></div>
+  <h1 tabindex="-1">Think you can <em>beat that?</em></h1>
+  <p class="sub" id="inviteSub"></p>
+  <button class="btn" id="accept">Take the same five</button>
+  <button class="link" id="other">I have a different job</button>
+</div></section>
+
+<section class="stage" id="round"><div class="wrap">
+  <div class="count"><span id="rJob"></span><span id="rNum"></span></div>
+  <div class="marks" id="marks" aria-hidden="true"></div>
+  <div id="card"></div>
+  <div aria-live="polite" id="fact"></div>
+</div>
+<div class="dock" id="dock"><button class="btn" id="next">Next question</button></div>
+</section>
+
+<section class="stage" id="score">
+  <div class="wrap top">
+    <div id="scoreBadge"></div>
+    <div class="verdict">
+      <h2 id="vHead" tabindex="-1"></h2>
+      <p class="sub" id="vSub"></p>
+      <button class="btn" id="share"><svg aria-hidden="true"><use href="#i-share"/></svg><span id="shareLabel"></span></button>
+      <button class="link" id="again">Play another job</button>
+    </div>
+  </div>
+  <div class="app"><div class="wrap">
+    <h2>The app has 2,800 questions.</h2>
+    <p class="sub">OFFUNIT is dating, friends and networking for nurses, medics, firefighters, techs, dispatchers and everyone else on shift. Free to download.</p>
+    <div class="stores">
+      <a class="store" data-store="iphone" href="https://apps.apple.com/us/app/id6779308757?pt=129019161&amp;ct=trivia&amp;mt=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Download for iPhone</a>
+      <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.mabulayla.offunit&amp;referrer=utm_source%3Dtrivia%26utm_medium%3Dweb" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg>Get it on Google Play</a>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer class="fine"><div class="wrap">© 2026 OFFUNIT™ <a href="./privacy.html">Privacy</a> <a href="./terms.html">Terms</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="./trivia/questions.js?v=1"></script>
+<script src="./trivia/trivia.js?v=1"></script>
+</body>
+</html>

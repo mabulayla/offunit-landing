@@ -170,6 +170,13 @@
       background: var(--purple-dim);
     }
 
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-link { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0; padding: 0 4px; color: var(--text); font-size: 0.92rem; font-weight: 600; text-decoration: none; }
+    .nav-link:hover { color: var(--purple); }
+    @media (max-width: 480px) { .nav-right { gap: 10px; } }
+    .nav-pill { white-space: nowrap; }
+    @media (max-width: 359px) { .nav-inner { padding: 16px; } .nav-right { gap: 6px; } .nav-pill { padding: 5px 9px; letter-spacing: 0.03em; } .wordmark { letter-spacing: 0.12em; } }
+
     /* ── HERO ── */
     @property --glow { syntax: '<color>'; inherits: true; initial-value: rgba(88,88,200,.13); }
     .hero[data-mode="Dating"] { --glow: rgba(224,69,94,.17); }
@@ -517,6 +524,23 @@
       font-size: 1rem; color: rgba(255,255,255,0.68);
       margin-bottom: 32px;
     }
+    /* ── TRIVIA: the job cards from the quiz itself; one tap starts a round ── */
+    .quiz { padding: 24px 0 96px; }
+    .quiz .section-heading { margin-bottom: 10px; }
+    .quiz-sub { text-align: center; color: var(--text-muted); max-width: 46ch; margin: 0 auto 32px; line-height: 1.55; text-wrap: balance; }
+    .quiz-jobs { list-style: none; margin: 0 auto; padding: 0; max-width: 880px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .quiz-jobs a {
+      position: relative; display: grid; place-items: center; height: 100%; min-height: 104px; padding: 30px 12px 16px;
+      background: #fff; border-radius: 16px; box-shadow: 0 6px 18px rgba(88,88,200,.12);
+      color: var(--text); font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; text-wrap: balance;
+      transition: transform .18s cubic-bezier(.23,1,.32,1), box-shadow .18s cubic-bezier(.23,1,.32,1);
+    }
+    .quiz-jobs a::before { content: ''; position: absolute; top: 11px; left: 50%; width: 34px; height: 8px; margin-left: -17px; border-radius: 9px; background: #D8D3FA; box-shadow: inset 0 1px 2px rgba(15,10,46,.22); }
+    .quiz-jobs a:active { transform: scale(.97); }
+    .quiz-jobs a:focus-visible, .nav-link:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+    @media (hover: hover) and (pointer: fine) { .quiz-jobs a:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(88,88,200,.22); } }
+    @media (max-width: 700px) { .quiz { padding: 0 0 72px; } .quiz-jobs { grid-template-columns: 1fr 1fr; gap: 12px; } .quiz-jobs a { min-height: 92px; } }
+    @media (prefers-reduced-motion: reduce) { .quiz-jobs a { transition: none; } .quiz-jobs a:hover, .quiz-jobs a:active { transform: none; } }
     /* ── GUIDES ── */
     .guides { padding: 72px 0 88px; background: #fff; }
     .guides .section-heading { margin-bottom: 28px; }
@@ -703,7 +727,10 @@
            alt="" aria-hidden="true" />
       <span class="wordmark">OFFUNIT™</span>
     </span>
-    <a class="nav-pill" href="#cta-band" style="text-decoration:none">Get the App</a>
+    <div class="nav-right">
+      <a class="nav-link" href="./trivia?from=homepage">Trivia</a>
+      <a class="nav-pill" href="#cta-band" style="text-decoration:none">Get the App</a>
+    </div>
   </div>
 </nav>
 
@@ -805,6 +832,24 @@
         </button>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- TRIVIA: straight into the quiz -->
+<section class="quiz" id="trivia-section">
+  <div class="container">
+    <h2 class="section-heading">How well do you know your job?</h2>
+    <p class="quiz-sub">Pick yours and play five quick questions. No signup.</p>
+    <ul class="quiz-jobs">
+      <li><a href="./trivia-nurse?from=homepage">Nurse or CNA</a></li>
+      <li><a href="./trivia-doctor?from=homepage">Doctor, PA or resident</a></li>
+      <li><a href="./trivia-hospital?from=homepage">Tech, pharmacy or therapy</a></li>
+      <li><a href="./trivia-ems?from=homepage">EMT or paramedic</a></li>
+      <li><a href="./trivia-firefighter?from=homepage">Firefighter</a></li>
+      <li><a href="./trivia-police?from=homepage">Police or corrections</a></li>
+      <li><a href="./trivia-dispatch?from=homepage">911 dispatcher</a></li>
+      <li><a href="./trivia-shift-life?from=homepage">Another shift job</a></li>
+    </ul>
   </div>
 </section>
 
