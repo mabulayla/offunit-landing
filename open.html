@@ -49,6 +49,7 @@
   }
   a.btn.secondary { background: var(--ink); }
   a.btn:hover { transform: translateY(-1px); opacity: .93; }
+  a.btn.ghost { display: block; margin-top: 12px; background: transparent; color: #5B5EE8; border: 2px solid #5B5EE8; box-shadow: none; }
   p.small { font-size: 14px; margin: 24px 0 0; }
   p.small a { color: var(--muted); font-weight: 700; }
   [hidden] { display: none !important; }
@@ -57,6 +58,7 @@
     :root { --ink:#F3F3F8; --muted:#A6A6BE; --wash:#15151f; }
     .card { background: #1f1f2c; box-shadow: none; }
     a.btn.secondary { background: #34344a; color: #fff; }
+    a.btn.ghost { color: #B4B6FF; border-color: #8B8DF8; }
   }
 </style>
 </head>
@@ -66,7 +68,11 @@
     <h1 id="title">Someone's waiting for you</h1>
     <p id="blurb">Tap below, then tap <b>Paged You</b> at the top of Matches.</p>
     <div class="stores" id="open"><a class="btn" href="offunit://tabs/matches">Open OFFUNIT</a></div>
-    <p class="small">Don't have the app on this phone?<br>
+    <div id="get" hidden>
+      <p class="small">Deleted the app? Your account is still here.</p>
+      <a class="btn ghost" id="store" href="https://apps.apple.com/us/app/id6779308757">Get the app</a>
+    </div>
+    <p class="small" id="both">Don't have the app?<br>
       <a href="https://apps.apple.com/us/app/id6779308757">App Store</a> &nbsp;·&nbsp;
       <a href="https://play.google.com/store/apps/details?id=com.mabulayla.offunit">Google Play</a></p>
   </main>
@@ -83,7 +89,15 @@
       'Open OFFUNIT on your phone, then tap <b>Paged You</b> at the top of Matches.';
   }
   document.querySelector('#open a').href = app;
-  if (phone) location.href = app;
+  if (phone) {
+    // One button, to this phone's own store. Never automatic: a member who has
+    // the app and is slow to tap Open would be sent to the store.
+    if (/Android/i.test(navigator.userAgent))
+      document.getElementById('store').href = 'https://play.google.com/store/apps/details?id=com.mabulayla.offunit';
+    document.getElementById('get').hidden = false;
+    document.getElementById('both').hidden = true;
+    location.href = app;
+  }
   else document.getElementById('open').hidden = true;
 </script>
 </body>
