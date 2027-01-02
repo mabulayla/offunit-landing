@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open OFFUNIT</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<!--
+  Email buttons land here. It hands over to the app's Matches tab, where the
+  Paged You tile is. Links to offunit.app/post/* open the app on their own; this
+  one can't until a store build adds the path, so it uses the offunit:// scheme.
+-->
+<meta property="og:site_name" content="OFFUNIT">
+<meta property="og:title" content="Open OFFUNIT">
+<meta property="og:description" content="Where nurses connect — dating, friends and networking for nurses, medics, firefighters and everyone on shift.">
+<meta property="og:image" content="https://offunit.app/offunitsocialpic.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1b1b2b; --muted:#5c5c74; --brand:#7875cc; --wash:#EDF2FF; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 32px 20px; background: var(--wash); color: var(--ink);
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: 100%; max-width: 460px; text-align: center;
+    background: #fff; border-radius: 24px; padding: 40px 28px;
+    box-shadow: 0 20px 60px rgba(27,27,43,.10);
+  }
+  img.logo { width: 76px; height: 76px; border-radius: 18px; }
+  h1 {
+    font-family: 'DM Serif Display', serif; font-weight: 400;
+    font-size: clamp(25px, 6vw, 32px); line-height: 1.2; margin: 22px 0 10px;
+  }
+  p { color: var(--muted); font-size: 16px; line-height: 1.55; margin: 0 0 26px; }
+  .stores { display: flex; flex-direction: column; gap: 10px; }
+  a.btn {
+    display: block; padding: 15px 20px; border-radius: 999px;
+    font-weight: 700; font-size: 16px; text-decoration: none;
+    background: var(--brand); color: #fff;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  a.btn.secondary { background: var(--ink); }
+  a.btn:hover { transform: translateY(-1px); opacity: .93; }
+  p.small { font-size: 14px; margin: 24px 0 0; }
+  p.small a { color: var(--muted); font-weight: 700; }
+  [hidden] { display: none !important; }
+  a.home { display: inline-block; margin-top: 22px; color: var(--muted); font-size: 14px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#F3F3F8; --muted:#A6A6BE; --wash:#15151f; }
+    .card { background: #1f1f2c; box-shadow: none; }
+    a.btn.secondary { background: #34344a; color: #fff; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/logo-mark.png" alt="OFFUNIT">
+    <h1>Someone's waiting for you</h1>
+    <p id="blurb">Tap below, then tap <b>Paged You</b> at the top of Matches.</p>
+    <div class="stores" id="open"><a class="btn" href="offunit://tabs/matches">Open OFFUNIT</a></div>
+    <p class="small">Don't have the app on this phone?<br>
+      <a href="https://apps.apple.com/us/app/id6779308757">App Store</a> &nbsp;·&nbsp;
+      <a href="https://play.google.com/store/apps/details?id=com.mabulayla.offunit">Google Play</a></p>
+  </main>
+<script>
+  if (/iPhone|iPod|Android/i.test(navigator.userAgent)) {
+    location.href = 'offunit://tabs/matches';
+  } else {
+    document.getElementById('open').hidden = true;
+    document.getElementById('blurb').innerHTML =
+      'Open OFFUNIT on your phone, then tap <b>Paged You</b> at the top of Matches.';
+  }
+</script>
+</body>
+</html>
