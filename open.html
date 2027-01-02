@@ -63,7 +63,7 @@
 <body>
   <main class="card">
     <img class="logo" src="/logo-mark.png" alt="OFFUNIT">
-    <h1>Someone's waiting for you</h1>
+    <h1 id="title">Someone's waiting for you</h1>
     <p id="blurb">Tap below, then tap <b>Paged You</b> at the top of Matches.</p>
     <div class="stores" id="open"><a class="btn" href="offunit://tabs/matches">Open OFFUNIT</a></div>
     <p class="small">Don't have the app on this phone?<br>
@@ -71,13 +71,20 @@
       <a href="https://play.google.com/store/apps/details?id=com.mabulayla.offunit">Google Play</a></p>
   </main>
 <script>
-  if (/iPhone|iPod|Android/i.test(navigator.userAgent)) {
-    location.href = 'offunit://tabs/matches';
-  } else {
-    document.getElementById('open').hidden = true;
+  // ?to=swipe and ?to=feed are for the welcome email; no value is Paged You
+  var to = new URLSearchParams(location.search).get('to');
+  var phone = /iPhone|iPod|Android/i.test(navigator.userAgent);
+  var app = to === 'swipe' ? 'offunit://tabs' : to === 'feed' ? 'offunit://tabs/memes' : 'offunit://tabs/matches';
+  if (to === 'swipe' || to === 'feed') {
+    document.getElementById('title').textContent = 'You\'re all set';
+    document.getElementById('blurb').textContent = phone ? 'Tap below to jump back in.' : 'Open OFFUNIT on your phone to jump back in.';
+  } else if (!phone) {
     document.getElementById('blurb').innerHTML =
       'Open OFFUNIT on your phone, then tap <b>Paged You</b> at the top of Matches.';
   }
+  document.querySelector('#open a').href = app;
+  if (phone) location.href = app;
+  else document.getElementById('open').hidden = true;
 </script>
 </body>
 </html>
